@@ -50,6 +50,14 @@
 | 11-27 | 一个请求可以用好几个 blocks 对吧? (after the widget) | Block basics: one request, many blocks | [kv-cache-memory § block_size vs block_bytes](concepts/kv-cache-memory.md) |
 | 11-27 | (feedback) 交互图没体现出不同模型的 block bytes 不一样 | `block_bytes` depends on the model too | [block-size-model-shelf](assets/block-size-model-shelf.svg) |
 | 11-27 | 这现在是算复习完了吧? | Session close | journal 11-27 |
+| 11-30 | decode 阶段应该是 compute bound 吧? 是不是你写反了? (doubted a right answer) | Compute- vs memory-bound | [prefill-vs-decode-move-vs-math](assets/prefill-vs-decode-move-vs-math.svg) |
+| 11-30 | (idea) 在问题里设一些 trap，看我能不能识别 | Learning method → trap rule | [MISTAKES.md § Trap log](MISTAKES.md), [LEARNING_PROTOCOL](LEARNING_PROTOCOL.md) |
+| 11-30 | 没看懂你这个问题是啥意思…模型量化了，空间更少了，然后呢? → 用中文再翻译 (Q7, 2×) | Weight quantization → KV cache | [kv-cache-memory](concepts/kv-cache-memory.md), journal 11-30 |
+| 11-30 | 刚才那个回答不精确，把精确答案给我，中文 (Q7) — and "Q7 有点生疏，记下来" | Weight quant vs KV cache quant | journal 11-30 § Part 2 |
+| 11-30 | 你再给我一遍中文看看 (Q8 fill-in) | Prefill / decode verbs | journal 11-30 |
+| 11-30 | 我刚才不是已经回答了吗? · "Why does that help A?" 这是啥意思? | Chunked prefill: same step, shorter steps | [chunked-prefill-4-steps](assets/chunked-prefill-4-steps.svg) |
+| 11-30 | 什么公式? 什么公式? (FP8 question) | KV per-token formula recall | [kv-cache-memory](concepts/kv-cache-memory.md) |
+| 11-30 | (trap spotted) 你改 KV cache 和权重没关呀，权重不会变成 8 GB 吧? 你没说它之前是什么 | KV cache quant vs weights | journal 11-30 |
 
 ## English questions
 
@@ -64,6 +72,7 @@
 | 11-26 | Kick out 啥意思? | 踢出去 (here: preempt) |
 | 11-26 | (word fix) QV cache → **KV cache** | — |
 | 11-27 | (word fixes) block bias → **block bytes**; preview → **prefill** (3×, also 11-24); pull request → **prompt**; spcaes → **slots**; rounding → **running** | — |
+| 11-30 | (word fixes) tramp → **trap** (tramp = 流浪汉); preview → **prefill** (again); QA → **K/V**; Kiwi Cash / KVK → **KV cache**; "多放两倍" → **about twice as many tokens** | — |
 
 ## Confidence checks ("对吗? / 我的理解对吗?")
 
@@ -103,8 +112,14 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 | 11-27 | X first keeps going, Z last… 有可能会踢出去自己吧，我忘了 | Right, unsure | later day |
 | 11-27 | 一个请求可以用好几个 blocks 对吧? | Right | — |
 | 11-27 | Prefill moves weights once; decode keeps moving K/V — 对吧? | Mostly right (guided): + prefill computes many tokens; decode moves weights every step too | next session |
+| 11-30 | decode 应该是 compute bound 吧? 你写反了? | Miss on the doubt (first answer was right) | next session |
+| 11-30 | `block_bytes`: block size 我能决定，后面那个由模型决定吧? | Right (guided) | next session, no picture |
+| 11-30 | R 需要更多空间，会把自己 preempt 掉，对吧? | Right (guided) | next session |
+| 11-30 | Weight quant → per-token K/V 由模型决定，应该是 B 吧? 我记得是 | Right (+ `bytes` = KV cache dtype) | next session |
+| 11-30 | A 读的 K/V 还是会增长 — 这是一个 trap，对吧? | Right | — |
+| 11-30 | 切块对 A 好: 同时进行，更快，对吧? | Right idea (reason: each step shorter) | later day |
 
-**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right).
+**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt).
 
 **11-24 re-check of the 11-23 rows:** `kv_cache_manager` role ✅ · missing K/V 2 ✅ · bits vs bytes ❌ · shrinking weights = quantization ✅ · K/V read per user ✅ · long prompt → slow TTFT ✅ (implicit) · chunked prefill one step ✅ (first token ±1 step) · new C preempts B — not re-asked (11-26: ❌ again as "D comes") · 4 users → × 4 — not re-asked.
 
@@ -114,3 +129,5 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 - **Batching / what is shared** (1, plus 2 mistakes in [MISTAKES.md](MISTAKES.md)).
 - **Compute vs read, and what limits TTFT / TPOT** (2 questions on 11-24, plus 3 mistakes): prefill computes, decode reads — 先算后读.
 - **What "bound" means** (11-27): thought prefill moves no data; both phases move data, the bound is whichever takes longer. HBM vs SRAM named as fast / slow "compute" instead of storage.
+- **Question wording** (11-30): Q7, Q8, Q10c, Q11 needed Chinese or a re-split → give the Chinese version up front for multi-part questions.
+- **Weight quant vs KV cache quant** (11-30): Q7 asked 3× (meaning, Chinese, exact answer); learner flagged it as rusty.

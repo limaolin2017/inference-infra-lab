@@ -8,6 +8,10 @@
 
 *Concept example only — no GPU measurement.*
 
+**Move vs math, one step each (added 2026-11-30):** both phases move data; the longer bar is the limit. Decode moves the weights **again every step**.
+
+![Prefill vs decode: move vs math](../assets/prefill-vs-decode-move-vs-math.svg)
+
 ## Core idea (one line)
 
 **Decode is slow because moving data is slow, not because math is slow.**

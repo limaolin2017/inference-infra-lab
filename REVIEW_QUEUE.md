@@ -4,6 +4,25 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-11-30 — Monday review: 11-27 checks, traps, 11-24 list (no formal pass)
+
+Full log: [journal/2026-11-30.md](journal/2026-11-30.md). New rule: **traps** (~1 in 3 questions, unannounced) — today 4 set, 1 spotted. Give the Chinese version up front for multi-part questions.
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| Self-preempt / FCFS victim (**3rd day**: 11-26 M, 11-27 unsure, 11-30 trap M) | Accepted "Scheduler preempts P because P is oldest". Correct: FCFS kicks the **last** in `running` (R itself). | **Miss → restated right (guided, cc)** | Next session: trap-free, "`running` = J, K, L. K needs a block. Who leaves?" (not the requester this time) |
+| `block_bytes` is not a setting (**3rd**: 11-24, 11-27, 11-30 trap M) | "Still 2 MB, vLLM sets it once." | **Miss → own words (guided, cc)** | Next session: "Bigger model, same settings — what happens to `block_bytes`, and why?" |
+| Weight quant → KV cache (learner: **"生疏，记下来"**) | Did not get the question at first; after split + Chinese: right (cc). | **Right after split (cc) — learner flagged rusty** | Next session, no picture: "Weights 16 → 8 GB: egg size? carton count? why?" + "FP8 KV cache: same two questions" |
+| Side-by-side causes (**4th**, trap) | Accepted "lowering the knob stops A's K/V growth"; then restated right in own words. | **Trap missed → right (guided)** | Later day: one more trap of this type |
+| Why lowering the knob helps (**2nd**: 11-24, 11-30) | "Less compute for prefill, more for decode." Correct: less prefill per step → **shorter step**. | **Partial** | Next session: "Lower `max_num_batched_tokens` — does decode get more work, or does the step get shorter?" |
+| Chunked prefill = same step (**3rd** "alternating": 11-23 ×2, 11-30) | "prefill 2000, then decode A, B, then prefill…". First token "after all 8000" (step 4 not named). | **Partial → right (guided)** | Next session: picture-free, "In step 3, list everything in the batch." |
+| Prefill / decode verbs: **write** missing (**new**) | "Prefill compute and compute; decode read old, compute new." Read right. | **Partial** | Next session: "After computing a new token's K/V, what must happen so the next step can read it?" |
+| KV per-token formula recall (**2nd**, E) | "什么公式?" in the FP8 question. After the formula: `bytes` 2 → 1, 2× tokens (right). | **Miss on recall → right (guided)** | Next session: write the formula first, no picture, then FP8 |
+| Decode moves weights **every step** (**3rd**: 11-10, 11-27, 11-30) | Said "once" again; then doubted the right direction ("你写反了?"). | **Partial + doubt** | Next session: "In step 100 of decode, what is moved from HBM?" |
+| Preempted blocks → free queue | Right, first try, no hint (Partial 11-24, 11-27). | **Right** | Later day: re-check once |
+| `block_size` 16 → 32 waste direction | Right, first try ("more likely" = on average). | **Right** | Later day: "and roughly how much per request?" |
+| Trap spotting | Spotted Q11 (KV cache quant does not shrink weights); missed Q4, Q6, Q9. | **1 / 4** | Every session: ~1 in 3 questions |
+
 ## 2026-11-27 — preemption re-check, `block_size` vs `block_bytes`, compute vs memory bound (no formal pass)
 
 Full log: [journal/2026-11-27.md](journal/2026-11-27.md). Rule kept: full setup before each question. New picture: [block-size-model-shelf](assets/block-size-model-shelf.svg).

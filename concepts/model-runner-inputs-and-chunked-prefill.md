@@ -49,6 +49,9 @@ Learner locates in source where the runner builds `input_ids` / `positions` for 
 
 - **One sentence:** split a long prompt into chunks, and run each chunk **in the same step as the decode tokens** of users who are already chatting.
 - **Why:** without chunking, one huge prefill step makes chat users wait (TPOT spike). With chunking, every step still gives each chat user its next token.
+- **4-step example (added 2026-11-30):** 8,000-token prompt C in 4 chunks; every step holds one C chunk **and** A's and B's decode tokens — same step, not in turns. C's first token comes at the end of step 4. Each step is short, so A and B get a word every step (steady TPOT).
+
+  ![Chunked prefill, 4 steps](../assets/chunked-prefill-4-steps.svg)
 - **Chunk size** is not a fixed count: it is the per-step token cap (`max_num_batched_tokens`) minus the decode tokens already in that step.
 - **Trade-off:** the long prompt needs more steps, so its own TTFT is a bit slower; chat users get smooth TPOT.
 - Elevator: each trip carries one batch of the 10,000 people **plus** the people waiting on other floors.

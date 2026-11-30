@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="290" viewBox="0 0 680 290" font-family="Helvetica, Arial, sans-serif">
+<title>Prefill vs decode: time moving data vs time doing math (2026-11-30)</title>
+<rect width="680" height="290" fill="#ffffff"/>
+<text x="40" y="36" font-size="14" font-weight="bold" fill="#2C2C2A">Prefill — 1 step, 2,000 tokens</text>
+<rect x="40" y="50" width="120" height="44" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="100" y="77" font-size="14" font-weight="bold" fill="#712B13" text-anchor="middle">Move 16 GB</text>
+<rect x="170" y="50" width="360" height="44" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="350" y="77" font-size="14" font-weight="bold" fill="#3C3489" text-anchor="middle">Math for 2,000 tokens</text>
+<text x="545" y="77" font-size="14" font-weight="bold" fill="#2C2C2A">Compute-bound</text>
+<text x="40" y="136" font-size="14" font-weight="bold" fill="#2C2C2A">Decode — 1 step, 1 token</text>
+<rect x="40" y="150" width="400" height="44" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="240" y="177" font-size="14" font-weight="bold" fill="#712B13" text-anchor="middle">Move 16 GB weights + all K/V</text>
+<rect x="450" y="150" width="70" height="44" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="485" y="177" font-size="14" font-weight="bold" fill="#3C3489" text-anchor="middle">1 token</text>
+<text x="545" y="177" font-size="14" font-weight="bold" fill="#2C2C2A">Memory-bound</text>
+<text x="40" y="222" font-size="12" fill="#5F5E5A">Decode repeats this for every new token: move everything again, math for 1 token.</text>
+<rect x="40" y="250" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="62" y="261" font-size="12" fill="#5F5E5A">Moving data (HBM to SRAM)</text>
+<rect x="260" y="250" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="282" y="261" font-size="12" fill="#5F5E5A">Math (compute)</text>
+<text x="400" y="261" font-size="12" fill="#5F5E5A">Longer bar = the limit</text>
+</svg>

@@ -98,3 +98,9 @@ Pictures: [allocate-kv-cache](assets/allocate-kv-cache.svg), [block-size-vs-bloc
 
 ## [2026-11-27] review | Preemption trigger and compute/memory-bound direction right first try; block_size vs block_bytes in own words (guided); "prefill moves no data" new miss
 New picture [block-size-model-shelf](assets/block-size-model-shelf.svg); kitchen / HBM vs SRAM table added to [memory-bound-and-batching](concepts/memory-bound-and-batching.md). See [journal/2026-11-27.md](journal/2026-11-27.md).
+
+## [2026-11-30] review | Monday: preempted blocks → free queue right first try; traps 1 / 4 spotted; self-preempt and `block_bytes` missed via traps; Q7 flagged rusty
+New pictures [prefill-vs-decode-move-vs-math](assets/prefill-vs-decode-move-vs-math.svg), [chunked-prefill-4-steps](assets/chunked-prefill-4-steps.svg). See [journal/2026-11-30.md](journal/2026-11-30.md).
+
+## [2026-11-30] schema | Trap rule + Chinese version up front
+Learner's idea; added to [LEARNING_PROTOCOL.md § 3](LEARNING_PROTOCOL.md) and a trap log in [MISTAKES.md](MISTAKES.md).

@@ -31,6 +31,8 @@ Use the [Issue-selection filter](ROADMAP.md#issue-selection-filter). **Do not co
 
 - Explain the behavior with a small example or **SVG diagram / animation**, when a visual helps. Prefer SVG over ASCII.
 - Ask one unfamiliar question **without hints**.
+- **Traps (2026-11-30, learner's idea):** about 1 in 3 questions has a wrong fact in the setup, unannounced, taken from known weak points ([MISTAKES.md](MISTAKES.md)). The learner should say "the setup is wrong, because ___". Log spotted / missed in [MISTAKES.md § Trap log](MISTAKES.md). Trap-free questions must state every needed fact (e.g. the old dtype).
+- **Chinese up front (2026-11-30):** for questions with several parts, give the Chinese version with the English one.
 - **When stuck (2026-11-09):** draw one picture, shrink the numbers to the smallest case that still shows the idea (e.g. `block_size = 4`), then ask one more question of the same type. Do not add more text first.
 - **New concept format (2026-11-09):** one picture + at most 3 short lines + 1 question. Learn a main-path stage as concepts first, then do **one** ~15-minute code check at the end of that stage (not one per concept).
 - **Reviews and recaps too (2026-11-09 evening):** same format — pictures first, very little text. Chinese mixed with English is fine; terms stay in English.
