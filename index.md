@@ -47,6 +47,7 @@ Main path: Request → Scheduler → KV Cache Manager / BlockPool → Model Runn
 | Scheduler | [max-num-seqs](concepts/max-num-seqs.md) | Max requests in `running`; symptom → knob table (3 knobs) — taught 11-24 |
 | GPU | [ttft-vs-tpot](concepts/ttft-vs-tpot.md) | What limits TTFT (prefill) vs TPOT (decode) — main line item 2, started 11-23 |
 | GPU | [memory-bound-and-batching](concepts/memory-bound-and-batching.md) | Why decode is memory-bound; what batching shares |
+| Measure | [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md) | p50 = normal user, p99 = unlucky users; why a rare long prefill moves p99 only — taught 11-30 |
 | Side (P2) | [speculative-decoding-eagle](concepts/speculative-decoding-eagle.md) | Speculative decoding, EAGLE block drop, lookahead hash |
 
 ## Analyses
@@ -68,4 +69,4 @@ Main path: Request → Scheduler → KV Cache Manager / BlockPool → Model Runn
 
 ## Assets
 
-[block-table-mapping.svg](assets/block-table-mapping.svg) · [scheduler-three-parts.svg](assets/scheduler-three-parts.svg) · [components-who-decides.svg](assets/components-who-decides.svg) · [kv-budget.svg](assets/kv-budget.svg) · [ttft-vs-tpot.svg](assets/ttft-vs-tpot.svg) · [max-num-batched-tokens.svg](assets/max-num-batched-tokens.svg) · [chunked-prefill.svg](assets/chunked-prefill.svg) · [eagle-lookahead.svg](assets/eagle-lookahead.svg) · [inference-skill-map.svg](assets/inference-skill-map.svg) · [memory-bound-batching.svg](assets/memory-bound-batching.svg) · [block-size-model-shelf.svg](assets/block-size-model-shelf.svg) · [prefill-vs-decode-move-vs-math.svg](assets/prefill-vs-decode-move-vs-math.svg) · [chunked-prefill-4-steps.svg](assets/chunked-prefill-4-steps.svg)
+[block-table-mapping.svg](assets/block-table-mapping.svg) · [scheduler-three-parts.svg](assets/scheduler-three-parts.svg) · [components-who-decides.svg](assets/components-who-decides.svg) · [kv-budget.svg](assets/kv-budget.svg) · [ttft-vs-tpot.svg](assets/ttft-vs-tpot.svg) · [max-num-batched-tokens.svg](assets/max-num-batched-tokens.svg) · [chunked-prefill.svg](assets/chunked-prefill.svg) · [eagle-lookahead.svg](assets/eagle-lookahead.svg) · [inference-skill-map.svg](assets/inference-skill-map.svg) · [memory-bound-batching.svg](assets/memory-bound-batching.svg) · [block-size-model-shelf.svg](assets/block-size-model-shelf.svg) · [prefill-vs-decode-move-vs-math.svg](assets/prefill-vs-decode-move-vs-math.svg) · [chunked-prefill-4-steps.svg](assets/chunked-prefill-4-steps.svg) · [p50-vs-p99-sorted.svg](assets/p50-vs-p99-sorted.svg) · [ai-infra-daily-work-map.svg](assets/ai-infra-daily-work-map.svg)

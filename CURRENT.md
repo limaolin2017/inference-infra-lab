@@ -25,7 +25,7 @@ Update this board at every session close. Copy kept in project memory.
 | Scheduler | Token budget, preemption, Waiting gate (guided); 3 parts; **Scheduler decides, not `kv_cache_manager` (first try 11-24, 11-26)**; **FCFS preempts the last in `running` (first try 11-24)**; preempted → front of `waiting` (11-26 with a front/back prompt); preempted request's blocks are freed → recompute (restated 11-24); **preemption trigger right first try, no hint + fill-in own words (11-27)**; **preempted → front, first try, no hint (11-27)**; why recompute right (11-27); **preempted blocks → free queue, first try, no hint (11-30)** | Independent `schedule()` trace + CPU test; `add_request` vs `prepend_request` names; trigger re-check on another day | **FCFS victim = the last in `running`** (Miss 11-26, unsure 11-27, trap missed 11-30: accepted "preempts P, the oldest") |
 | Model Runner | `input_ids` / `positions` (guided) | Find `positions` / `slot_mapping` in source alone | Chunked prefill details |
 | Prefill / decode (item 2) | Long prompt → slow TTFT; raise `max_num_batched_tokens` → faster TTFT, cost TPOT; **reverse case (chat users stutter → lower) direction + cost right first try, no hint (11-24)**; chunked prefill = one step with a prefill chunk + others' decode (11-24); first token at the end of the last chunk (restated); batching shares weights, not K/V → still mostly memory-bound at 50 (own words 11-24); **[`max_num_seqs`](concepts/max-num-seqs.md) taught 11-24: new request waits, never preempts (first try); many users → lower it, cost TTFT (first try)**; **TTFT / prefill compute-bound, TPOT / decode memory-bound — direction first try, no hint (11-27; right again 11-30, then doubted)**; decode **reads** old K/V (fill-in, first try 11-30); A's K/V grows from its own tokens (own words 11-30) | Reasons alone: prefill = weights moved once, used for all prompt tokens (said "prompt 塞到显存" 11-27); decode = weights **every step** + all K/V (said "once" 11-27); reasons in own words first try ("shorter step", not "more compute for decode"); `max_num_seqs` mechanism first try (each step reads every running user's K/V — missed 2×); pick the right knob in a mixed case (missed 11-24); **write** step in prefill / decode (missed 11-30) | Compute vs load wording (prefill computes, decode reads); two side-by-side causes linked as cause → effect (3×); tokens per step vs requests per step (which knob owns what); **"prefill moves no data" (Miss 11-27) — both move data, bound = which takes longer**; HBM vs SRAM called fast / slow "compute" (they are storage); **chunked prefill pictured as alternating (3rd time 11-30)**; "lowering the knob gives decode more compute" (2nd, real: shorter step); side-by-side causes (trap missed 11-30) |
-| Benchmark / profiling (item 4) | — | Public, rerunnable benchmark; profiling | Not started |
+| Benchmark / profiling (item 4) | [p50 vs p99](concepts/p50-vs-p99-latency.md) taught 11-30 (guessed p99 right, no reason) | Public, rerunnable benchmark; profiling; throughput vs latency, goodput / SLO, queue depth / KV usage (concepts) | **Why p99 rises and p50 doesn't** (11-30: "没看懂"); link to chunked prefill |
 
 **Formal passes:** 0. All answers so far are guided.
 
@@ -71,6 +71,7 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 **Question rules:** full setup first (11-26); **traps ~1 in 3, unannounced** (11-30, log in [MISTAKES § Trap log](MISTAKES.md)); **Chinese version up front** for multi-part questions (11-30); split dense questions early; check example numbers first.
 
+0a. **Re-explain p50 vs p99 first (learner asked, 11-30)** — sorted-list picture [p50-vs-p99-sorted](assets/p50-vs-p99-sorted.svg); answer "how does chunked prefill change p99?"; then Q1b "documents arrive all the time → does p50 rise?". Page: [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md).
 0. **11-30 misses / partials first (no picture, no hint):**
    - Learner-flagged rusty: "Weights 16 → 8 GB: egg size? carton count? why?" then "KV cache → FP8: same two questions." Write the per-token formula **first** (not recalled 11-30).
    - "`running` = J, K, L. **K** needs a block, none free. Who leaves?" (victim ≠ requester this time)
@@ -84,11 +85,14 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 3. **Main task — capacity reasoning (容量估算, no hand arithmetic):** budget → max tokens → how many 4K requests fit; learner finds the 4 fields in a real `config.json`. [KV memory formula](concepts/kv-cache-memory.md).
 4. **Later (main line item 4):** run vLLM once and check the formula against the startup log.
 
+**Big picture (agreed 11-30):** [daily-work map](SKILL_MAP.md) — concepts first in the order areas 1–3 → 4 → 6 → 5; code reading after concepts (first trace: BlockPool `popleft_n`, warm-up question in [journal 11-30 § Part 4](journal/2026-11-30.md)). Contributions are a side effect of the main line.
+
 ## Latest session close (2026-11-30)
 
 - **New fact:** preempted blocks → free queue right first try, no hint (Partial 2× before); `block_size` 16 → 32 waste direction first try; decode **reads** K/V in the fill-in; spotted 1 trap (KV cache FP8 does not shrink the weights).
 - **Gap:** traps missed 3 / 4 — FCFS victim (accepted "preempts the oldest"), `block_bytes` as a setting, side-by-side causes; Q7 weight quant flagged rusty by the learner; per-token formula not recalled; chunked prefill pictured as alternating (3rd).
-- **Next action:** start with *Next session* step 0 (Q7 first, formula first). Full log: [journal/2026-11-30.md](journal/2026-11-30.md).
+- **Also (part 4):** new concept p50 vs p99 (not yet understood — re-explain first); [daily-work map](SKILL_MAP.md) of have / missing; #64281 status checked (draft, no maintainer review; #66049 near-identical — learner focuses on understanding, not on landing it).
+- **Next action:** start with *Next session* step 0a (p50/p99 re-explain), then 0 (Q7 first, formula first). Full log: [journal/2026-11-30.md](journal/2026-11-30.md).
 
 Older session closes live in [journal/](journal/) — one file per day.
 

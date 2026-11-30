@@ -60,3 +60,15 @@ Request → Scheduler → KV Manager / BlockPool → Model Runner → GPU
 **Highest active gap:** independently understand and test the Scheduler → KV → Model Runner path. **Next hardware-dependent gap:** profiling and NVIDIA performance measurement.
 
 The [ROADMAP.md](ROADMAP.md) defines the order, Issue scoring, and learning stages. Learn the trunk before optional branches.
+
+## Daily-work map (2026-11-30)
+
+Based on what AI infra / inference engineers report doing day to day (first-hand posts and talks, not a specific job post). Code reading is left out on purpose — concepts first. **Dashed** = added after checking real daily work (production signals, incidents, teamwork).
+
+![AI infra daily work: have / learning / missing](assets/ai-infra-daily-work-map.svg)
+
+- **Strongest:** areas 1–3 (how a request works inside vLLM) — mostly amber (guided).
+- **Biggest gaps:** area 4 (measure and debug) and area 6 (scale and low level).
+- **Area 5:** real work experience, no public proof yet.
+- **Order (concepts, no GPU):** 1–3 amber → teal → area 4 ([p50 vs p99](concepts/p50-vs-p99-latency.md) → throughput vs latency → goodput / queue depth / KV usage) → area 6 (tensor parallel first) → area 5 at the Colab run.
+- Sources seen 11-30: Red Hat AI Inference team interview (code review, issue triage, design meetings); Philip Kiely / Baseten (tune against live traffic; engine choice, KV cache reuse, quantization without quality loss); practitioner posts on production signals (queue depth, KV cache pressure, TTFT/ITL) and on GPU utilization being a misleading on-call signal. Free handbook: *Inference Engineering* (Baseten).

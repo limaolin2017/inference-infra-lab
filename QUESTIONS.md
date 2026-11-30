@@ -58,6 +58,12 @@
 | 11-30 | 我刚才不是已经回答了吗? · "Why does that help A?" 这是啥意思? | Chunked prefill: same step, shorter steps | [chunked-prefill-4-steps](assets/chunked-prefill-4-steps.svg) |
 | 11-30 | 什么公式? 什么公式? (FP8 question) | KV per-token formula recall | [kv-cache-memory](concepts/kv-cache-memory.md) |
 | 11-30 | (trap spotted) 你改 KV cache 和权重没关呀，权重不会变成 8 GB 吧? 你没说它之前是什么 | KV cache quant vs weights | journal 11-30 |
+| 11-30 | 今天有没有简单的新知识点，符合成为 AI infra engineer 的目标? | Plan → p50 vs p99 | [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md) |
+| 11-30 | 我没看懂第一个问题为什么选 P99 | p50 vs p99 | [p50-vs-p99-sorted](assets/p50-vs-p99-sorted.svg) |
+| 11-30 | 这和 chunked prefill 有啥关系? (answer on 12-01) | p99 TPOT vs chunked prefill | [p50-vs-p99-latency § Open](concepts/p50-vs-p99-latency.md) |
+| 11-30 | 社区有没有人转行 AI infra 的经验分享 / 手册? gap 在哪? 怎么贡献? 知识够不够? | Career / contribution | journal 11-30 § Part 4 |
+| 11-30 | 给我 #64281 的 link · 所以有人 review 了吗? 对吗? · 他的 comment 是啥? · 下一步怎么办? · 你打开 #66049 看一下 | Own PR status | [contributions](contributions/README.md) |
+| 11-30 | 回归主线: gap 在哪, 下一步? · 基于真实日常工作画一张有 / 缺的图 · 社区有没有日常工作的真实分享? 图还差什么? | Daily-work map | [SKILL_MAP § Daily-work map](SKILL_MAP.md) |
 
 ## English questions
 
@@ -72,6 +78,7 @@
 | 11-26 | Kick out 啥意思? | 踢出去 (here: preempt) |
 | 11-26 | (word fix) QV cache → **KV cache** | — |
 | 11-27 | (word fixes) block bias → **block bytes**; preview → **prefill** (3×, also 11-24); pull request → **prompt**; spcaes → **slots**; rounding → **running** | — |
+| 11-30 | (word fixes, part 4) Git → **gap**; 艺术贡献 → **issue / PR contribution**; "10 个 vLLM issue" → what counts is **merged PRs** | — |
 | 11-30 | (word fixes) tramp → **trap** (tramp = 流浪汉); preview → **prefill** (again); QA → **K/V**; Kiwi Cash / KVK → **KV cache**; "多放两倍" → **about twice as many tokens** | — |
 
 ## Confidence checks ("对吗? / 我的理解对吗?")
@@ -118,6 +125,7 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 | 11-30 | Weight quant → per-token K/V 由模型决定，应该是 B 吧? 我记得是 | Right (+ `bytes` = KV cache dtype) | next session |
 | 11-30 | A 读的 K/V 还是会增长 — 这是一个 trap，对吧? | Right | — |
 | 11-30 | 切块对 A 好: 同时进行，更快，对吧? | Right idea (reason: each step shorter) | later day |
+| 11-30 | 我之前提交的 PR 已经有人 review 了吗? 对吗? | No — draft, only one non-maintainer comment | — |
 
 **Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt).
 

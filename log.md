@@ -104,3 +104,6 @@ New pictures [prefill-vs-decode-move-vs-math](assets/prefill-vs-decode-move-vs-m
 
 ## [2026-11-30] schema | Trap rule + Chinese version up front
 Learner's idea; added to [LEARNING_PROTOCOL.md § 3](LEARNING_PROTOCOL.md) and a trap log in [MISTAKES.md](MISTAKES.md).
+
+## [2026-11-30] learn | p50 vs p99 latency (new; not yet understood) + daily-work map + #64281 status
+New page [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md); pictures [p50-vs-p99-sorted](assets/p50-vs-p99-sorted.svg), [ai-infra-daily-work-map](assets/ai-infra-daily-work-map.svg) (in [SKILL_MAP](SKILL_MAP.md)); PR status in [contributions](contributions/README.md). See [journal/2026-11-30.md § Part 4](journal/2026-11-30.md).

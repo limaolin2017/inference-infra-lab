@@ -21,6 +21,8 @@ Full log: [journal/2026-11-30.md](journal/2026-11-30.md). New rule: **traps** (~
 | Decode moves weights **every step** (**3rd**: 11-10, 11-27, 11-30) | Said "once" again; then doubted the right direction ("你写反了?"). | **Partial + doubt** | Next session: "In step 100 of decode, what is moved from HBM?" |
 | Preempted blocks → free queue | Right, first try, no hint (Partial 11-24, 11-27). | **Right** | Later day: re-check once |
 | `block_size` 16 → 32 waste direction | Right, first try ("more likely" = on average). | **Right** | Later day: "and roughly how much per request?" |
+| p50 vs p99 (**new concept, part 4**) | Guessed p99 (right) with no reason; then "没看懂为什么选 P99"; asked how it links to chunked prefill. | **Not understood — re-explain** | 12-01: re-explain first (sorted list picture), then Q1b "documents arrive all the time → does p50 rise?" and "how does chunked prefill change p99?" |
+| `popleft_n(-1)` warm-up (**part 4**) | Not answered yet (open). | **Open** | With the first BlockPool trace: counter vs real list, why dangerous later |
 | Trap spotting | Spotted Q11 (KV cache quant does not shrink weights); missed Q4, Q6, Q9. | **1 / 4** | Every session: ~1 in 3 questions |
 
 ## 2026-11-27 — preemption re-check, `block_size` vs `block_bytes`, compute vs memory bound (no formal pass)
