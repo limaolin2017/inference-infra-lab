@@ -16,12 +16,12 @@
 | **B. Direction / cause → effect** ("raise or lower?", "need vs fix") | **27** | 3 / 4 | `max_num_batched_tokens` 5× (last right 11-24, no hint), WAITING gate 4×, side-by-side causes 4× (11-30 trap), preemption trigger 2× (right first try 11-27), `block_bytes` = result of 2 factors 3× (11-30 trap), why lowering the knob helps 2× (11-30) | Knows the parts, flips which way a knob moves the result |
 | **A. Roles: who owns / does what** | **25** | 4 / 4 | chunked prefill "alternating" 3× (11-30), who builds / uses `slot_mapping` 2× (11-24), which knob owns tokens vs requests 1× (11-24), evict meaning 3×, preempt unit 2×, preempt: blocks freed / what is reset 4× (11-27), who is preempted under FCFS (the last, maybe itself) 2× (11-26, 11-30 trap) | Mixes up which component or field does the job |
 | **C. Formula details** | 11 | 1 / 2 | offset = remainder 2×, bits vs bytes 2×, last-block waste vs `block_size` 1× (11-27) | Small steps inside a rule (now: assistant does arithmetic) |
-| **F. GPU / memory concepts** | 19 | 1 / 6 | prefill / decode also **write** K/V 1× (11-30), batching shares weights, not KV 3×, compute vs load 3×, weight quantization → bigger KV budget 2× (11-26), decode moves weights every step 3× (11-30), "prefill moves no data" 1× (11-27 M) | First-time misconceptions, mostly fixed |
-| **D. Names and front / end** | 8 | 0 / 1 | `add` / `prepend` / `append_n` / `prepend_n` 3×, free queue front / end 2× | Right idea, wrong method name or side |
-| **E. Next-day recall** | 3 | 1 / 0 | 3 Scheduler parts; KV formula not recalled 2× (11-23, 11-30) | Learned, then forgot after a day |
-| *G. Reason missing (tag)* | *7* | *0 / 3* | chunking helps A "same time → faster" (11-30; real: shorter steps); many users → TPOT mechanism 2× (11-23, 11-24); chunked → TTFT 11-23; knob TPOT cost 11-23 eve; "more compute for decode" 11-24; prefill compute-bound reason "prompt 塞到显存" 11-27 | Right conclusion, but the reason is missing or explains something else. Ask: *what changed, and why does that change the result?* |
+| **F. GPU / memory concepts** | 21 | 2 / 7 | prefill / decode also **write** K/V 1× (11-30), batching shares weights, not KV 3×, compute vs load 3×, weight quant vs KV cache quant — weights shrink the egg? 4× (12-01 trap M, 12-04 P), decode moves weights every step 3× (11-30), "prefill moves no data" 1× (11-27 M) | First-time misconceptions, mostly fixed |
+| **D. Names and front / end** | 9 | 0 / 2 | `add` / `prepend` / `append_n` / `prepend_n` 3×, free queue front / end 2× | Right idea, wrong method name or side |
+| **E. Next-day recall** | 4 | 1 / 1 | 3 Scheduler parts; KV formula not recalled 3× (11-23, 11-30, 12-01 P) — right first try 12-04 | Learned, then forgot after a day |
+| *G. Reason missing (tag)* | *8* | *0 / 4* | why preempted → front (12-04); chunking helps A "same time → faster" (11-30; real: shorter steps); many users → TPOT mechanism 2× (11-23, 11-24); chunked → TTFT 11-23; knob TPOT cost 11-23 eve; "more compute for decode" 11-24; prefill compute-bound reason "prompt 塞到显存" 11-27 | Right conclusion, but the reason is missing or explains something else. Ask: *what changed, and why does that change the result?* |
 
-**Top weak points:** **B** (27) and **A** (25), recounted 11-30. Watch tag **G**. Review questions should test *direction* ("which way, and why?") and *roles* ("who decides / who does it?") first.
+**Top weak points:** **B** (27) and **A** (25), recounted 12-04 (12-01 + 12-04 added to F, E, D). Watch tag **G**. Review questions should test *direction* ("which way, and why?") and *roles* ("who decides / who does it?") first.
 
 ## Trap log (from 2026-11-30, learner's idea)
 
@@ -33,8 +33,9 @@ About 1 in 3 questions has a wrong fact in the setup, unannounced. Pass = learne
 | 11-30 | "FCFS preempts P because P is the oldest" (it preempts the last) | Missed |
 | 11-30 | "Lowering `max_num_batched_tokens` stops A's K/V read from growing" | Missed |
 | 11-30 | "KV cache → FP8, so the weights also become 8 GB" | **Spotted** (also: old dtype not stated) |
+| 12-01 | "Weights 16 → 8 GB, so per-token K/V also 128 → 64 KB" | Missed |
 
-**Score:** 1 / 4.
+**Score:** 1 / 5. (12-04: no traps set — gentle restart.)
 
 ## Item log
 
@@ -46,12 +47,12 @@ About 1 in 3 questions has a wrong fact in the setup, unannounced. Pass = learne
 | Scheduler | Which knob: tokens per step (`max_num_batched_tokens`) vs requests per step (`max_num_seqs`) — long doc is 1 request | A | 1 | 11-24 (M) | 11-24 (restated, guided) |
 | Scheduler | What triggers preemption (11-26: thought new D forces a kick-out) | B | 2 | 11-23, 11-26 (M) | **11-27 (first try, no hint + fill-in own words)** |
 | Scheduler | Preemption unit = request, not block | A | 2 | 11-05, 11-09 | — |
-| Scheduler | Who is preempted under FCFS: the **last** in `running` (itself if last) — 11-30 trap "preempts P, the oldest" accepted | A | 2 | 11-26 (M), 11-30 (M) | 11-30 (restated, guided, cc) |
-| Scheduler | Preempt: request field vs block field / what is reset (11-24: said blocks stay; 11-27: "freed" then "not freed, overwritten") | A | 4 | 11-09, 11-11, 11-24, 11-27 (P) | **11-30 (blocks → free queue, first try, no hint)** |
+| Scheduler | Who is preempted under FCFS: the **last** in `running` (itself if last) — 11-30 trap "preempts P, the oldest" accepted | A | 2 | 11-26 (M), 11-30 (M) | **12-04 (K needs → L leaves, first try, no hint)** |
+| Scheduler | Preempt: request field vs block field / what is reset (11-24: said blocks stay; 11-27: "freed" then "not freed, overwritten") | A | 4 | 11-09, 11-11, 11-24, 11-27 (P) | **11-30, 12-04 (blocks → free queue, first try, no hint)** |
 | Scheduler | Scheduler vs `kv_cache_manager` roles | A | 1 | 11-23 | 11-26 (first try, 2nd day) |
 | Scheduler | 3 key parts (next-day recall) | E | 1 | 11-20 | 11-23 (guided) |
 | Scheduler | `add_request` vs `prepend_request` | D | 2 | 11-19, 11-23 | — |
-| Scheduler | Preempted → **front** of `waiting` (said only "waiting") | D | 2 | 11-24, 11-30 (P) | 11-30 (front, when asked) |
+| Scheduler | Preempted → **front** of `waiting` (said only "waiting") | D | 3 | 11-24, 11-30 (P), 12-04 (P) | 12-04 (front when asked; reason not known — tag G) |
 | Scheduler | Why lowering the knob helps (said "more compute for decode"; correct: shorter step) | B | 2 | 11-24, 11-30 (P) | 11-24 (restated) |
 | Scheduler | Side-by-side causes: knob cost vs own K/V growth (linked as cause → effect; 11-30 trap "knob stops A's K/V growth" accepted) | B | 4 | 11-23 eve (×2), 11-24, 11-30 (M) | 11-30 (own words, guided) |
 | BlockPool | Evict: what it removes, when | A | 3 | 11-09, 11-13, 11-16 | — |
@@ -71,7 +72,8 @@ About 1 in 3 questions has a wrong fact in the setup, unannounced. Pass = learne
 | Model Runner | Chunked prefill: how chunks combine; that chunks share a step with decode tokens; first token at the last chunk | F | 3 | 11-10, 11-23, 11-24 | 11-24 (one step = chunk + others' decode, right) |
 | GPU | Prefill **computes** K/V, decode **reads** it (said "load" / 读取) | F | 3 | 11-23 eve, 11-24, 11-24 pt 2 (P) | **11-30 (fill-in: decode reads, first try)** |
 | GPU | Both phases also **write** the new K/V (fill-in: missed "write" twice) | F | 1 | 11-30 (P) | — |
-| KV memory | Why weight quantization fits more users (bigger KV budget) | F | 2 | 11-24, 11-26 (P) | 11-30 (after split + Chinese, cc — learner: "生疏") |
+| KV memory | Why weight quantization fits more users (bigger KV budget) | F | 2 | 11-24, 11-26 (P) | 11-30 (after split + Chinese, cc — learner: "生疏"); 12-04 (more tokens right) |
+| KV memory | Weight quant does **not** change per-token K/V (`bytes` = KV cache dtype) — thought the egg shrinks | F | 2 | 12-01 (M, trap), 12-04 (P) | 12-04 (fill-in: weights = space, KV quant = egg size, guided) |
 | GPU | Memory-bound data path (HBM → SRAM, not CPU → GPU) | F | 1 | 11-10 | 11-27 (raised on own; wording: storage, not "算的快 / 慢") |
 | GPU | Both phases move data; "bound" = which takes longer (move vs math) — said prefill moves no data | F | 1 | 11-27 (M) | 11-27 (guided) |
 | GPU | Batching shares weights, not KV (why big batch → slower TPOT) — tag G on 11-24 | F | 3 | 11-10, 11-23, 11-24 pt 2 (P) | 11-24 pt 2 (own words, after explanation) |
@@ -86,7 +88,7 @@ About 1 in 3 questions has a wrong fact in the setup, unannounced. Pass = learne
 | KV memory | `block_size` change → per-token K/V size unchanged | C | 1 | 11-24 (M) | 11-24 eve (first try) |
 | KV memory | `block_size` → last-block waste (~half a block; bigger → more) — said "16 every time" | C | 1 | 11-27 (P) | **11-30 (direction, first try, no hint)** |
 | KV memory | `block_bytes` is a result (`block_size` × token size), not a setting or a second limit (11-27: "decided by the model" only; 11-30 trap "you set `block_bytes` = 2 MB" accepted) | B | 3 | 11-24 (P), 11-27 (P), 11-30 (M) | 11-30 (own words, guided, cc) |
-| KV memory | "Which concept is this?" / "什么公式?" (KV per-token formula not recalled) | E | 2 | 11-23, 11-30 (M) | — |
+| KV memory | "Which concept is this?" / "什么公式?" (KV per-token formula not recalled; 12-01 missed `layers` 2× and `bytes`) | E | 3 | 11-23, 11-30 (M), 12-01 (P) | **12-04 (all 5 factors, first try, no hint)** |
 | KV memory | 4× users: need (× 4) vs fix (smaller per token) | B | 1 | 11-23 | — |
 | KV memory | Quantization: only weights, missed KV cache | A | 1 | 11-23 | 11-23 (same day) |
 | GPU | Why K/V is read per user: mixed prefix-cache hit with decode reads | A | 1 | 11-23 | — |

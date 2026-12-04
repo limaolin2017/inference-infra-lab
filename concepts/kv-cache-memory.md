@@ -79,6 +79,10 @@ BF16 weights + FP16 KV            16 GB     ~4.6 GB     ~9
 + weights → 8-bit                  8 GB     ~12.6 GB    ~50
 ~~~
 
+![Weight quant = more room for eggs; KV cache quant = smaller eggs](../assets/weight-quant-vs-kv-quant.svg)
+
+**Two different `bytes` (12-04, learner fill-in, guided):** weight quantization changes **the space** for eggs; KV cache quantization changes **the size** of each egg. The formula's `bytes` comes only from the KV cache dtype, so weight quantization never shrinks a token's K/V (missed this exact point 12-01 trap, 12-04).
+
 Other ways (not quantization): a model with fewer KV heads (GQA / MQA); a lower `max_model_len`; prefix caching to share common prefixes. Quantization can cost some accuracy, so test it.
 
 Common mix-up (2026-11-23): "4× users → × 4 in the formula" is how much memory 4× users **need**. The fix is to make each token smaller, not bigger.

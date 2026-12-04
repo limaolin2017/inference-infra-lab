@@ -64,6 +64,15 @@
 | 11-30 | 社区有没有人转行 AI infra 的经验分享 / 手册? gap 在哪? 怎么贡献? 知识够不够? | Career / contribution | journal 11-30 § Part 4 |
 | 11-30 | 给我 #64281 的 link · 所以有人 review 了吗? 对吗? · 他的 comment 是啥? · 下一步怎么办? · 你打开 #66049 看一下 | Own PR status | [contributions](contributions/README.md) |
 | 11-30 | 回归主线: gap 在哪, 下一步? · 基于真实日常工作画一张有 / 缺的图 · 社区有没有日常工作的真实分享? 图还差什么? | Daily-work map | [SKILL_MAP § Daily-work map](SKILL_MAP.md) |
+| 12-01 | 这俩参数啥意思, 延迟吗? (p50 / p99) | p50 / p99 are measurements, not knobs | [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md) |
+| 12-01 | p50 是 50% 的 token 吐出速度? | p50 = median after sorting | [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md) |
+| 12-01 | KV heads 是啥? 8 个 KV heads = 8 组 K/V? · layers 是啥? transformer layer vs attention layer? transformer = attention? | KV formula factors | [kv-cache-memory](concepts/kv-cache-memory.md), journal 12-01 |
+| 12-01 | 学太多没消化 — 先别学新的，帮我串起来 | Learning flow (consolidation) | journal 12-01 |
+| 12-04 | 学到哪了，复习一下 (2 days off) | Progress | journal 12-04 |
+| 12-04 | 这个 (per-token K/V formula) 在工作中能用上么? | Real-work use of the formula | journal 12-04 |
+| 12-04 | 没看懂第二问，能用中文解释吗? | Question wording (Q2) | journal 12-04 |
+| 12-04 | 我已经错了五次了么? | Mistake count (weight vs KV quant) | [MISTAKES.md](MISTAKES.md) |
+| 12-04 | 鸡蛋指的是 token 吗? | Egg = one token's K/V | [kv-cache-memory](concepts/kv-cache-memory.md) |
 
 ## English questions
 
@@ -80,6 +89,7 @@
 | 11-27 | (word fixes) block bias → **block bytes**; preview → **prefill** (3×, also 11-24); pull request → **prompt**; spcaes → **slots**; rounding → **running** | — |
 | 11-30 | (word fixes, part 4) Git → **gap**; 艺术贡献 → **issue / PR contribution**; "10 个 vLLM issue" → what counts is **merged PRs** | — |
 | 11-30 | (word fixes) tramp → **trap** (tramp = 流浪汉); preview → **prefill** (again); QA → **K/V**; Kiwi Cash / KVK → **KV cache**; "多放两倍" → **about twice as many tokens** | — |
+| 12-04 | (word fixes) dim → **head_dim**; preemp → **preempted**; "L 的最前面" → **the front of the waiting queue** | — |
 
 ## Confidence checks ("对吗? / 我的理解对吗?")
 
@@ -126,8 +136,13 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 | 11-30 | A 读的 K/V 还是会增长 — 这是一个 trap，对吧? | Right | — |
 | 11-30 | 切块对 A 好: 同时进行，更快，对吧? | Right idea (reason: each step shorter) | later day |
 | 11-30 | 我之前提交的 PR 已经有人 review 了吗? 对吗? | No — draft, only one non-maintainer comment | — |
+| 12-01 | Chunked prefill on → p50 unchanged, p99 drops — 对吗? | Right | — |
+| 12-01 | p99 = slowest 1%; off → reaches 600 ms — 对吗? | Right (600 was an example) | — |
+| 12-01 | p50 = sort, take the middle = median — 对吗? | Right | later day |
+| 12-01 | 1 token = 1 egg = head_dim × 2 × KV heads × bytes — 对吗? | Partial (missed `layers`) | 12-04 ✅ (formula right) |
+| 12-04 | 权重变小，不影响 token 的 kv cache — 对吧? | Right | later day, with a trap |
 
-**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt).
+**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt). 12-01: 4 (3 right, 1 partial). 12-04: 1 (right).
 
 **11-24 re-check of the 11-23 rows:** `kv_cache_manager` role ✅ · missing K/V 2 ✅ · bits vs bytes ❌ · shrinking weights = quantization ✅ · K/V read per user ✅ · long prompt → slow TTFT ✅ (implicit) · chunked prefill one step ✅ (first token ±1 step) · new C preempts B — not re-asked (11-26: ❌ again as "D comes") · 4 users → × 4 — not re-asked.
 
@@ -138,4 +153,5 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 - **Compute vs read, and what limits TTFT / TPOT** (2 questions on 11-24, plus 3 mistakes): prefill computes, decode reads — 先算后读.
 - **What "bound" means** (11-27): thought prefill moves no data; both phases move data, the bound is whichever takes longer. HBM vs SRAM named as fast / slow "compute" instead of storage.
 - **Question wording** (11-30): Q7, Q8, Q10c, Q11 needed Chinese or a re-split → give the Chinese version up front for multi-part questions.
-- **Weight quant vs KV cache quant** (11-30): Q7 asked 3× (meaning, Chinese, exact answer); learner flagged it as rusty.
+- **Weight quant vs KV cache quant** (11-30): Q7 asked 3× (meaning, Chinese, exact answer); learner flagged it as rusty. 12-04: needed Chinese again; asked what "egg" means and how many times it was wrong.
+- **Why it matters at work** (12-04): asked whether the formula is used on the job — explain the work use before quizzing.

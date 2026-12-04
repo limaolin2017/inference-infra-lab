@@ -107,3 +107,9 @@ Learner's idea; added to [LEARNING_PROTOCOL.md § 3](LEARNING_PROTOCOL.md) and a
 
 ## [2026-11-30] learn | p50 vs p99 latency (new; not yet understood) + daily-work map + #64281 status
 New page [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md); pictures [p50-vs-p99-sorted](assets/p50-vs-p99-sorted.svg), [ai-infra-daily-work-map](assets/ai-infra-daily-work-map.svg) (in [SKILL_MAP](SKILL_MAP.md)); PR status in [contributions](contributions/README.md). See [journal/2026-11-30.md § Part 4](journal/2026-11-30.md).
+
+## [2026-12-01] review | p50 vs p99 understood (Q1b first try); formula recall missed `layers`; weight-quant trap missed; overload → consolidation
+Synced late (on 12-04) from project memory. See [journal/2026-12-01.md](journal/2026-12-01.md).
+
+## [2026-12-04] review | Restart after 2 days off: formula right first try; FCFS victim ≠ requester right first try; weight vs KV quant egg-size miss → fill-in right
+New picture [weight-quant-vs-kv-quant](assets/weight-quant-vs-kv-quant.svg) in [kv-cache-memory](concepts/kv-cache-memory.md). See [journal/2026-12-04.md](journal/2026-12-04.md).

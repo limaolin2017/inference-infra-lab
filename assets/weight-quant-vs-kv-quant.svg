@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260" font-family="sans-serif">
+  <rect width="680" height="260" fill="#ffffff"/>
+  <defs>
+    <pattern id="eggBig" width="20" height="17" patternUnits="userSpaceOnUse" x="244" y="54"><circle cx="10" cy="8.5" r="6" fill="#EF9F27"/></pattern>
+    <pattern id="eggSmall" width="10" height="9" patternUnits="userSpaceOnUse" x="442" y="170"><circle cx="5" cy="4.5" r="3" fill="#EF9F27"/></pattern>
+  </defs>
+  <text x="40" y="34" font-size="14" font-weight="500" fill="#2C2C2A">A  Weight quantization: same eggs, more room for eggs</text>
+  <rect x="40" y="50" width="200" height="50" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text x="140" y="80" font-size="14" text-anchor="middle" fill="#3C3489">weights 8 GB</text>
+  <rect x="240" y="50" width="340" height="50" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <rect x="244" y="54" width="332" height="42" fill="url(#eggBig)"/>
+  <rect x="580" y="50" width="60" height="50" rx="4" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+  <text x="410" y="118" font-size="12" text-anchor="middle" fill="#5F5E5A">KV cache ~13.6 GB → ~2.4× tokens</text>
+  <text x="40" y="150" font-size="14" font-weight="500" fill="#2C2C2A">B  KV cache quantization (FP8): same room, smaller eggs</text>
+  <rect x="40" y="166" width="400" height="50" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text x="240" y="196" font-size="14" text-anchor="middle" fill="#3C3489">weights 16 GB</text>
+  <rect x="440" y="166" width="140" height="50" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <rect x="442" y="170" width="136" height="42" fill="url(#eggSmall)"/>
+  <rect x="580" y="166" width="60" height="50" rx="4" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+  <text x="510" y="234" font-size="12" text-anchor="middle" fill="#5F5E5A">KV ~5.6 GB → ~2× tokens</text>
+  <text x="40" y="252" font-size="12" fill="#5F5E5A">24 GB GPU, utilization 0.9. Egg = one token's K/V. Gray = reserved.</text>
+</svg>

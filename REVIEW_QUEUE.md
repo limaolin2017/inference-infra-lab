@@ -4,6 +4,20 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-12-04 — Friday restart after 2 days off (+ 12-01, synced late) — no formal pass
+
+Full logs: [journal/2026-12-04.md](journal/2026-12-04.md), [journal/2026-12-01.md](journal/2026-12-01.md). 12-01 ended with overload → consolidation; 12-04 review only, no traps.
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| Weight quant vs KV cache quant (**2 full misses**: 12-01 trap, 12-04; not solid since 11-23) | 12-04: "权重压小 → bytes 变了, 鸡蛋变小" (more tokens right). Fill-in then right: weights = space, KV quant = egg size. | **Partial → fill-in right (guided)** | Later day, **with a trap**: "Weights → 4-bit, so each token's K/V also shrinks — how many × tokens?" |
+| Why preempted → **front** of `waiting` | Front right ("我记得是"), reason not known. Reason: it was already running, came first → gets back in first. | **Right, reason missing (G)** | Later day: "Why front, not back?" |
+| FCFS victim ≠ requester | `running` J, K, L; K needs a block → "L" | **Right, first try, no hint** (after 3 unsure / missed days) | Later day, with a trap ("so K preempts itself?") |
+| Preempted blocks → free queue, overwritten | "K 直接取 free block，覆盖原来的 KV cache" | **Right, first try** (2nd day in a row) | — |
+| Per-token formula recall | 12-01: "2 × kv cache × dim ×" (missed `layers` 2×, `bytes`); 12-04: all 5 right first try | **Right (12-04)** | Later day: write it inside a capacity question |
+| p50 vs p99 (12-01) | Q1b 600/30/600/30/600 → "600, 涨了" right first try; cc's right | **Understood (guided)** | Next: one fresh case (TTFT, not TPOT) |
+| Egg = one token's K/V (not the token) | Asked "鸡蛋指的是 token 吗?" | **Explained** | Fold into the next capacity question |
+
 ## 2026-11-30 — Monday review: 11-27 checks, traps, 11-24 list (no formal pass)
 
 Full log: [journal/2026-11-30.md](journal/2026-11-30.md). New rule: **traps** (~1 in 3 questions, unannounced) — today 4 set, 1 spotted. Give the Chinese version up front for multi-part questions.

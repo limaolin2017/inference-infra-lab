@@ -1,6 +1,6 @@
 # Current — Read This First
 
-**Last reviewed:** 2026-11-30 (project chat, Monday morning: 11-27 checks, traps 1 / 4, 11-24 list)  
+**Last reviewed:** 2026-12-04 (project chat, Friday restart after 2 days off, review only; 12-01 synced late)  
 **Goal:** Build job-ready inference-core skill through focused, verifiable upstream work.  
 **Hardware:** No owned or continuously available GPU. **Google Colab free GPU is an optional, availability-dependent way to run short NVIDIA tests.** Never require it for CPU core work.
 
@@ -13,19 +13,19 @@
 
 The request-path trace below is the background for items 1 and 3.
 
-## Status board — mastered / gap / unclear (updated 2026-11-30)
+## Status board — mastered / gap / unclear (updated 2026-12-04)
 
 Update this board at every session close. Copy kept in project memory.
 
 | Area | Mastered (can do) | Gap (cannot do alone yet) | Unclear (still confused) |
 | --- | --- | --- | --- |
-| KV memory (item 1) | `gpu_memory_utilization` = share of total memory, fixed at startup; `config.json` = the model's, `block_size` = vLLM's (guided 11-24); [`allocate_kv_cache`](concepts/kv-cache-memory.md) taught 11-24; Formula `2 × layers × KV heads × head_dim × bytes`; MHA / GQA / MQA = KV head count; why × 2; KV heads vs KV cache; rough estimate idea; **leading 2 written first try (11-24)**; KV cache quantization changes `bytes` (first try 11-24); weight quantization → bigger KV budget (guided 11-24, guided again 11-26); both quantization places named first try (11-26); **`block_size` vs `block_bytes` in own words (guided 11-27): you set `block_size`, the model sets 1 token's K/V, `block_bytes` = the product; one request uses many blocks; 17th token → new block (first try); `block_size` 16 → 32 → total tokens about the same (11-27)**; **`block_size` 16 → 32 → more last-block waste, first try (11-30)**; weight quant → same egg, more cartons (11-30 after split, cc); FP8 → `bytes` 2 → 1 → 2× tokens (11-30, formula shown) | Last factor alone (bits vs bytes, 2×: FP16 = 2 bytes); KV budget steps 2–4 alone; find the 4 fields in a `config.json` alone (missed `layers` 11-24); say alone why weight quantization fits more users (Partial 2×); say `block_bytes`'s 2 factors without the picture (first said "model only", 2×); recall the per-token formula alone ("什么公式?" 11-30); say alone weight quant vs KV cache quant (learner: "生疏" 11-30) | **`block_bytes` is not a setting** (trap missed 11-30: "you set it = 2 MB" accepted; 3rd time); weight quant vs KV cache quant (Q7 asked 3× 11-30) |
+| KV memory (item 1) | `gpu_memory_utilization` = share of total memory, fixed at startup; `config.json` = the model's, `block_size` = vLLM's (guided 11-24); [`allocate_kv_cache`](concepts/kv-cache-memory.md) taught 11-24; Formula `2 × layers × KV heads × head_dim × bytes`; MHA / GQA / MQA = KV head count; why × 2; KV heads vs KV cache; rough estimate idea; **leading 2 written first try (11-24)**; KV cache quantization changes `bytes` (first try 11-24); weight quantization → bigger KV budget (guided 11-24, guided again 11-26); both quantization places named first try (11-26); **`block_size` vs `block_bytes` in own words (guided 11-27): you set `block_size`, the model sets 1 token's K/V, `block_bytes` = the product; one request uses many blocks; 17th token → new block (first try); `block_size` 16 → 32 → total tokens about the same (11-27)**; **`block_size` 16 → 32 → more last-block waste, first try (11-30)**; weight quant → same egg, more cartons (11-30 after split, cc); FP8 → `bytes` 2 → 1 → 2× tokens (11-30, formula shown); **per-token formula, all 5 factors, first try, no hint (12-04)**; fill-in "weights = space for eggs, KV quant = egg size" (guided 12-04) | Last factor alone (bits vs bytes, 2×: FP16 = 2 bytes); KV budget steps 2–4 alone; find the 4 fields in a `config.json` alone (missed `layers` 11-24); say alone why weight quantization fits more users (Partial 2×); say `block_bytes`'s 2 factors without the picture (first said "model only", 2×); say alone weight quant vs KV cache quant without a slip (12-04: "weights change `bytes`, egg smaller" — 2nd full miss) | **`block_bytes` is not a setting** (trap missed 11-30: "you set it = 2 MB" accepted; 3rd time); weight quant vs KV cache quant — **does weight quant shrink the egg?** (12-01 trap M, 12-04 P; fill-in right after) |
 | `slot_mapping` | 3-step rule; pos 12 needs a new block; read vs write (Block Table read, `slot_mapping` write — first try 11-24) | Fresh cases without help; say alone who builds (Model Runner) / uses (attention) it | offset = remainder (missed 2×); use the physical block; pos from 0; `slot_mapping` vs `block_table` (per token slot vs per request blocks, 2×); who builds / uses it |
 | BlockPool | `ref_cnt`, free queue front / end, evict vs preempt (guided) | Independent code trace | Free-queue "why end" reason; evict hash timing |
-| Scheduler | Token budget, preemption, Waiting gate (guided); 3 parts; **Scheduler decides, not `kv_cache_manager` (first try 11-24, 11-26)**; **FCFS preempts the last in `running` (first try 11-24)**; preempted → front of `waiting` (11-26 with a front/back prompt); preempted request's blocks are freed → recompute (restated 11-24); **preemption trigger right first try, no hint + fill-in own words (11-27)**; **preempted → front, first try, no hint (11-27)**; why recompute right (11-27); **preempted blocks → free queue, first try, no hint (11-30)** | Independent `schedule()` trace + CPU test; `add_request` vs `prepend_request` names; trigger re-check on another day | **FCFS victim = the last in `running`** (Miss 11-26, unsure 11-27, trap missed 11-30: accepted "preempts P, the oldest") |
+| Scheduler | Token budget, preemption, Waiting gate (guided); 3 parts; **Scheduler decides, not `kv_cache_manager` (first try 11-24, 11-26)**; **FCFS preempts the last in `running` (first try 11-24)**; preempted → front of `waiting` (11-26 with a front/back prompt); preempted request's blocks are freed → recompute (restated 11-24); **preemption trigger right first try, no hint + fill-in own words (11-27)**; **preempted → front, first try, no hint (11-27)**; why recompute right (11-27); **preempted blocks → free queue, first try, no hint (11-30, 12-04)**; **FCFS victim ≠ requester right first try, no hint (12-04: K needs → L leaves)** | Independent `schedule()` trace + CPU test; `add_request` vs `prepend_request` names; trigger re-check on another day; **why front** of `waiting` (12-04: "我记得是") | FCFS victim — right 12-04, but trap-free; re-check with a trap |
 | Model Runner | `input_ids` / `positions` (guided) | Find `positions` / `slot_mapping` in source alone | Chunked prefill details |
 | Prefill / decode (item 2) | Long prompt → slow TTFT; raise `max_num_batched_tokens` → faster TTFT, cost TPOT; **reverse case (chat users stutter → lower) direction + cost right first try, no hint (11-24)**; chunked prefill = one step with a prefill chunk + others' decode (11-24); first token at the end of the last chunk (restated); batching shares weights, not K/V → still mostly memory-bound at 50 (own words 11-24); **[`max_num_seqs`](concepts/max-num-seqs.md) taught 11-24: new request waits, never preempts (first try); many users → lower it, cost TTFT (first try)**; **TTFT / prefill compute-bound, TPOT / decode memory-bound — direction first try, no hint (11-27; right again 11-30, then doubted)**; decode **reads** old K/V (fill-in, first try 11-30); A's K/V grows from its own tokens (own words 11-30) | Reasons alone: prefill = weights moved once, used for all prompt tokens (said "prompt 塞到显存" 11-27); decode = weights **every step** + all K/V (said "once" 11-27); reasons in own words first try ("shorter step", not "more compute for decode"); `max_num_seqs` mechanism first try (each step reads every running user's K/V — missed 2×); pick the right knob in a mixed case (missed 11-24); **write** step in prefill / decode (missed 11-30) | Compute vs load wording (prefill computes, decode reads); two side-by-side causes linked as cause → effect (3×); tokens per step vs requests per step (which knob owns what); **"prefill moves no data" (Miss 11-27) — both move data, bound = which takes longer**; HBM vs SRAM called fast / slow "compute" (they are storage); **chunked prefill pictured as alternating (3rd time 11-30)**; "lowering the knob gives decode more compute" (2nd, real: shorter step); side-by-side causes (trap missed 11-30) |
-| Benchmark / profiling (item 4) | [p50 vs p99](concepts/p50-vs-p99-latency.md) taught 11-30 (guessed p99 right, no reason) | Public, rerunnable benchmark; profiling; throughput vs latency, goodput / SLO, queue depth / KV usage (concepts) | **Why p99 rises and p50 doesn't** (11-30: "没看懂"); link to chunked prefill |
+| Benchmark / profiling (item 4) | [p50 vs p99](concepts/p50-vs-p99-latency.md) taught 11-30; **understood 12-01** (Q1b "600/30/… → p50 rises" first try, no hint; chunked prefill on → p99 drops, p50 unchanged) | Public, rerunnable benchmark; profiling; throughput vs latency, goodput / SLO, queue depth / KV usage (concepts) | — (p50 / p99 understood 12-01; re-check on a TTFT case) |
 
 **Formal passes:** 0. All answers so far are guided.
 
@@ -69,12 +69,13 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 ## Next session
 
-**Question rules:** full setup first (11-26); **traps ~1 in 3, unannounced** (11-30, log in [MISTAKES § Trap log](MISTAKES.md)); **Chinese version up front** for multi-part questions (11-30); split dense questions early; check example numbers first.
+**Question rules:** full setup first (11-26); **traps ~1 in 3, unannounced** (11-30, log in [MISTAKES § Trap log](MISTAKES.md)); **Chinese version up front** for multi-part questions (11-30, needed again 12-04); split dense questions early; check example numbers first; **say why it matters at work** before quizzing (12-04 question). Keep sessions small after the 12-01 overload: ~3 questions, then stop.
 
-0a. **Re-explain p50 vs p99 first (learner asked, 11-30)** — sorted-list picture [p50-vs-p99-sorted](assets/p50-vs-p99-sorted.svg); answer "how does chunked prefill change p99?"; then Q1b "documents arrive all the time → does p50 rise?". Page: [p50-vs-p99-latency](concepts/p50-vs-p99-latency.md).
-0. **11-30 misses / partials first (no picture, no hint):**
-   - Learner-flagged rusty: "Weights 16 → 8 GB: egg size? carton count? why?" then "KV cache → FP8: same two questions." Write the per-token formula **first** (not recalled 11-30).
-   - "`running` = J, K, L. **K** needs a block, none free. Who leaves?" (victim ≠ requester this time)
+0. **12-04 follow-ups (no picture, no hint):**
+   - 🪤 "Weights → 4-bit, so each token's K/V also shrinks — how many × tokens?" (weight quant vs egg size, 2 full misses)
+   - "Why does a preempted request go to the **front** of `waiting`, not the back?"
+   - 🪤 FCFS victim with a trap ("K needs a block, so K preempts itself?")
+0b. **Carried over from 11-30 (not reached 12-01 / 12-04):**
    - "Bigger model, same settings — what happens to `block_bytes`, and why?"
    - "In step 100 of decode, what is moved from HBM?" (weights every step)
    - "Lower `max_num_batched_tokens`: does decode get more work, or does the step get shorter?"
@@ -87,12 +88,11 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 **Big picture (agreed 11-30):** [daily-work map](SKILL_MAP.md) — concepts first in the order areas 1–3 → 4 → 6 → 5; code reading after concepts (first trace: BlockPool `popleft_n`, warm-up question in [journal 11-30 § Part 4](journal/2026-11-30.md)). Contributions are a side effect of the main line.
 
-## Latest session close (2026-11-30)
+## Latest session close (2026-12-04)
 
-- **New fact:** preempted blocks → free queue right first try, no hint (Partial 2× before); `block_size` 16 → 32 waste direction first try; decode **reads** K/V in the fill-in; spotted 1 trap (KV cache FP8 does not shrink the weights).
-- **Gap:** traps missed 3 / 4 — FCFS victim (accepted "preempts the oldest"), `block_bytes` as a setting, side-by-side causes; Q7 weight quant flagged rusty by the learner; per-token formula not recalled; chunked prefill pictured as alternating (3rd).
-- **Also (part 4):** new concept p50 vs p99 (not yet understood — re-explain first); [daily-work map](SKILL_MAP.md) of have / missing; #64281 status checked (draft, no maintainer review; #66049 near-identical — learner focuses on understanding, not on landing it).
-- **Next action:** start with *Next session* step 0a (p50/p99 re-explain), then 0 (Q7 first, formula first). Full log: [journal/2026-11-30.md](journal/2026-11-30.md).
+- **New fact:** per-token formula right first try (all 5 factors); FCFS victim ≠ requester right first try, no hint; preempted blocks → free queue right again. 12-01 (synced late): p50 vs p99 understood.
+- **Gap:** weight quant vs KV cache quant — thought weight quant changes `bytes` / shrinks the egg (2nd full miss; fill-in right after); "why front of `waiting`" reason not known.
+- **Next action:** *Next session* step 0 (3 small questions, 2 with traps). Full logs: [journal/2026-12-04.md](journal/2026-12-04.md), [journal/2026-12-01.md](journal/2026-12-01.md).
 
 Older session closes live in [journal/](journal/) — one file per day.
 
