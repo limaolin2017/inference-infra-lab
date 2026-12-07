@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="470" viewBox="0 0 680 470" font-family="sans-serif">
+  <title>Knob ripple: one change, three drawers</title>
+  <desc>For each knob or workload change, its effect on can it fit, who runs and how fast. Static copy of the 2026-12-07 ripple widget.</desc>
+  <rect width="680" height="470" fill="#ffffff"/>
+  <g font-size="12" font-weight="500">
+    <text x="20" y="24" fill="#2C2C2A">Change</text>
+    <text x="190" y="24" fill="#0F6E56">Can it fit?</text>
+    <text x="350" y="24" fill="#534AB7">Who runs?</text>
+    <text x="505" y="24" fill="#993C1D">How fast?</text>
+  </g>
+  <line x1="20" y1="32" x2="660" y2="32" stroke="#D3D1C7" stroke-width="1"/>
+  <g font-size="11" fill="#444441">
+    <text x="20" y="54" font-weight="500">max_num_seqs ↑</text>
+    <text x="190" y="54">More blocks in use →</text><text x="190" y="68">preemption sooner</text>
+    <text x="350" y="54">More seats →</text><text x="350" y="68">shorter waiting</text>
+    <text x="505" y="54">TTFT better; TPOT slower</text><text x="505" y="68">(reads every user's K/V)</text>
+    <text x="20" y="102" font-weight="500">max_num_batched_tokens ↑</text>
+    <text x="190" y="102">Egg unchanged</text>
+    <text x="350" y="102">More prefill tokens</text><text x="350" y="116">per step</text>
+    <text x="505" y="102">Long-prompt TTFT faster;</text><text x="505" y="116">chat TPOT spikes</text>
+    <text x="20" y="150" font-weight="500">Chunked prefill on</text>
+    <text x="190" y="150">No change</text>
+    <text x="350" y="150">Chunk shares a step</text><text x="350" y="164">with others' decode</text>
+    <text x="505" y="150">TPOT smooth, p99 down;</text><text x="505" y="164">long prompt TTFT a bit slower</text>
+    <text x="20" y="198" font-weight="500">Weights → 4-bit</text>
+    <text x="190" y="198">Egg same, KV space ↑</text><text x="190" y="212">(~3× on 24 GB)</text>
+    <text x="350" y="198">More users fit,</text><text x="350" y="212">fewer preemptions</text>
+    <text x="505" y="198">Less weight data per step;</text><text x="505" y="212">more users → more K/V</text>
+    <text x="20" y="246" font-weight="500">KV cache → FP8</text>
+    <text x="190" y="246">bytes 2 → 1, egg half</text><text x="190" y="260">→ ~2× tokens</text>
+    <text x="350" y="246">More users fit,</text><text x="350" y="260">fewer preemptions</text>
+    <text x="505" y="246">Less K/V to read per step</text><text x="505" y="260">→ decode a bit faster</text>
+    <text x="20" y="294" font-weight="500">block_size 16 → 32</text>
+    <text x="190" y="294">block_bytes ×2, blocks ÷2,</text><text x="190" y="308">a bit more waste</text>
+    <text x="350" y="294">Almost no change</text>
+    <text x="505" y="294">No real change</text>
+    <text x="20" y="342" font-weight="500">gpu_memory_utilization ↑</text>
+    <text x="190" y="342">Bigger KV budget at</text><text x="190" y="356">startup → more blocks</text>
+    <text x="350" y="342">More users fit,</text><text x="350" y="356">fewer preemptions</text>
+    <text x="505" y="342">Little change;</text><text x="505" y="356">risk: out of memory</text>
+    <text x="20" y="390" font-weight="500">10K-token prompts</text><text x="20" y="404">(workload)</text>
+    <text x="190" y="390">Many blocks per request</text><text x="190" y="404">→ space runs out</text>
+    <text x="350" y="390">Fewer fit,</text><text x="350" y="404">more preemption</text>
+    <text x="505" y="390">TTFT slow; no chunking →</text><text x="505" y="404">others' TPOT spikes, p99 up</text>
+  </g>
+  <line x1="20" y1="420" x2="660" y2="420" stroke="#D3D1C7" stroke-width="1"/>
+  <text x="20" y="442" font-size="11" fill="#5F5E5A">Most knobs pull two drawers in opposite directions — that trade-off is the interview answer.</text>
+  <text x="20" y="460" font-size="11" fill="#5F5E5A">Practice: say all 3 effects before looking.</text>
+</svg>

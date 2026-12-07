@@ -16,6 +16,10 @@ Full log: [journal/2026-12-07.md](journal/2026-12-07.md). New picture: [recall-m
 | FCFS victim ≠ requester | 🪤 "B preempts itself" → "D 踢出去，D 排最后" | **Right, first try, trap spotted** | — (did not say B then gets D's freed block; fold into a later case) |
 | Prefill → TTFT, decode → TPOT | Fill-in "prefill, decode" | **Right, first try** | — |
 | Story details | Missed `waiting` / `running`, preemption, knob names until asked; all 4 fill-ins then right | **Right with blanks (cued)** | Next session: story with no blanks |
+| **Decode step** (learner: "完全没想起来", 重点复习) | Did not recall: each step = 1 token per running user; weights moved once (shared) + each user's K/V moved separately | **Re-taught (bar picture)** → own words right (guided) | Next session, no picture: "In one decode step, what is moved once, what is moved per user?" |
+| **`max_num_seqs` ↑ ripple** (mechanism **3rd**: 11-23, 11-24, 12-07; learner: "逻辑还没进脑子") | Fit "enough compute?" (M); Runs "no change" (M); Fast "prefill pressure → decode slower" (P) | **Miss / Partial → restated right (guided, cc)** | Next session: reverse case — lower 4 → 2: TPOT faster or slower, and the cost? (R3, open) |
+| Decode = memory bandwidth, not compute (wording) | "计算资源没有增加" / "足够的计算资源" | **Partial (wording, 2× today)** | Fold into the decode-step check: "what runs out — compute or bandwidth?" |
+| Week 1 step 1 (new plan) | Find KV-formula fields in Qwen2.5-0.5B-Instruct `config.json` | **Open** | Next session, after the review |
 
 ## 2026-12-04 — Friday restart after 2 days off (+ 12-01, synced late) — no formal pass
 

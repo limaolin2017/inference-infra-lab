@@ -12,6 +12,8 @@
 
 ![Prefill vs decode: move vs math](../assets/prefill-vs-decode-move-vs-math.svg)
 
+![One decode step: 3 users vs 4 users](../assets/decode-step-3-vs-4-users.svg)
+
 ## Core idea (one line)
 
 **Decode is slow because moving data is slow, not because math is slow.**

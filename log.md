@@ -116,3 +116,9 @@ New picture [weight-quant-vs-kv-quant](assets/weight-quant-vs-kv-quant.svg) in [
 
 ## [2026-12-07] review | 3/3 right, traps 2/2 (weight quant 4-bit, FCFS self-preempt); free-recall gap → 3-drawer map + request story
 New picture [recall-map-three-questions](assets/recall-map-three-questions.svg); new rules in [LEARNING_PROTOCOL § 3](LEARNING_PROTOCOL.md) (free recall first; one simple + natural rephrase). See [journal/2026-12-07.md](journal/2026-12-07.md).
+
+## [2026-12-07] schema | Job-first goal; Colab gate dropped; 4-week public project
+Learner's decision. [CURRENT.md § 4-week public project](CURRENT.md); new rules in [LEARNING_PROTOCOL § 3](LEARNING_PROTOCOL.md) (interview answer format, learn by running).
+
+## [2026-12-07] review | Connect topics: request journey + knob ripple; `max_num_seqs` ripple 2 Miss + 1 Partial → right (guided)
+New pictures [one-request-journey](assets/one-request-journey.svg) (in [components](components/README.md)), [knob-ripple-three-drawers](assets/knob-ripple-three-drawers.svg) and [decode-step-3-vs-4-users](assets/decode-step-3-vs-4-users.svg) (in [max-num-seqs](concepts/max-num-seqs.md), [memory-bound-and-batching](concepts/memory-bound-and-batching.md)). See [journal/2026-12-07.md § Part 4](journal/2026-12-07.md).

@@ -25,9 +25,17 @@
 
 A 10,000-token document is **one** request — one very heavy person. Only the weight limit can control it.
 
-## The mechanism (the part missed 2×)
+## The mechanism (the part missed 3×: 11-23, 11-24, 12-07)
 
 Each decode step reads the K/V of **every running user** (weights are read once and shared). More seats → more K/V per step → each step takes longer → TPOT slower. See [memory-bound-and-batching](memory-bound-and-batching.md).
+
+![One decode step: 3 users vs 4 users](../assets/decode-step-3-vs-4-users.svg)
+
+The extra cost is **one more user's K/V moved in every step** — it repeats, so TPOT stays slower. The new user's prefill is a one-time heavy step. 12-07 slip: "prefill pressure" — that is the other knob (`max_num_batched_tokens`, tokens per step); `max_num_seqs` is requests (seats). Decode is limited by **memory bandwidth (moving data)**, not compute.
+
+## One knob, three drawers (added 2026-12-07)
+
+Raise `max_num_seqs`: **can it fit?** more blocks in use → preemption sooner · **who runs?** more seats → shorter `waiting` · **how fast?** TTFT better, TPOT slower. All knobs: [knob-ripple-three-drawers](../assets/knob-ripple-three-drawers.svg).
 
 ## Symptom → knob
 

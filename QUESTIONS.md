@@ -76,6 +76,15 @@
 | 12-07 | 今天来复习一下，看看进度 | Progress | journal 12-07 |
 | 12-07 | 想回忆的时候回忆不起来学过什么知识点，为什么? | Learning method: free recall vs cued recall | journal 12-07 § Part 2, [recall-map](assets/recall-map-three-questions.svg) |
 | 12-07 | 你问我问题我反而能答对，自己回忆却不行，这很诡异，为啥? (2nd time, new words) | Same — hash-map analogy: question = key; free recall needs a key list | journal 12-07 § Part 2 |
+| 12-07 | Help me connect them all together — any idea? | Connecting topics → request journey + knob ripple | [one-request-journey](assets/one-request-journey.svg), [knob-ripple](assets/knob-ripple-three-drawers.svg) |
+| 12-07 | Read microgpt, then the Little Book of llm.c? What's the difference? | Reading choice (core GPT vs C/CUDA training) | journal 12-07 § Part 4 |
+| 12-07 | My first main goal is finding an infra job, not understanding everything | Priority change → job-first | [CURRENT.md](CURRENT.md) |
+| 12-07 | Help me evaluate my gap, my goal and the next step | Gap / plan → 4-week public project | [CURRENT.md](CURRENT.md) |
+| 12-07 | What are the "drawers"? (asked again within the hour) | 3-drawer map — free-recall gap | [recall-map](assets/recall-map-three-questions.svg) |
+| 12-07 | The jobs you listed are not valid | Feedback: examples were US / possibly closed → proper search in Week 4 | journal 12-07 § Part 4 |
+| 12-07 | When you said "interviewers ask about trade-offs", did it come from community interview reports? | Source check — no; searched afterwards | journal 12-07 § Part 4 |
+| 12-07 | "trade-offs, hands-on experience, hands-on follow-ups" — 中文解释一下 | Interview answer format → saved as a preference | [LEARNING_PROTOCOL § 3](LEARNING_PROTOCOL.md) |
+| 12-07 | 没看懂这一步 (each decode step reads every user's K/V) | Decode step / `max_num_seqs` mechanism | [max-num-seqs](concepts/max-num-seqs.md), [decode-step bar](assets/decode-step-3-vs-4-users.svg) |
 
 ## English questions
 
@@ -149,8 +158,10 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 | 12-04 → 12-07 | (re-check with a trap) weights → 4-bit, egg smaller? | **Right, trap spotted** | — |
 | 12-07 | 知识点太碎了，we cannot connect them together, right? | Right (+ no starting point) | — |
 | 12-07 | 会把 D 踢出去吧? (FCFS trap) | Right | — |
+| 12-07 | `max_num_seqs` ↑: 计算资源够吗 / who runs 没变化 / prefill 压力变大 → decode 变慢，对吗? | Miss, Miss, Partial | next session (reverse case) |
+| 12-07 | 人多了 → KV cache 得多搬一次 → TPOT 变慢，对吗? | Right (guided; "every step") | next session, no picture |
 
-**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt). 12-01: 4 (3 right, 1 partial). 12-04: 1 (right). 12-07: 2 (both right).
+**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt). 12-01: 4 (3 right, 1 partial). 12-04: 1 (right). 12-07: 4 (3 right, 1 Miss/Partial).
 
 **11-24 re-check of the 11-23 rows:** `kv_cache_manager` role ✅ · missing K/V 2 ✅ · bits vs bytes ❌ · shrinking weights = quantization ✅ · K/V read per user ✅ · long prompt → slow TTFT ✅ (implicit) · chunked prefill one step ✅ (first token ±1 step) · new C preempts B — not re-asked (11-26: ❌ again as "D comes") · 4 users → × 4 — not re-asked.
 
@@ -163,4 +174,5 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 - **Question wording** (11-30): Q7, Q8, Q10c, Q11 needed Chinese or a re-split → give the Chinese version up front for multi-part questions.
 - **Weight quant vs KV cache quant** (11-30): Q7 asked 3× (meaning, Chinese, exact answer); learner flagged it as rusty. 12-04: needed Chinese again; asked what "egg" means and how many times it was wrong.
 - **Why it matters at work** (12-04): asked whether the formula is used on the job — explain the work use before quizzing.
+- **`max_num_seqs` / decode step** (12-07): "没看懂这一步" — the per-step K/V read is not yet intuitive.
 - **Free recall** (12-07, asked twice): can answer cued questions but cannot list what was learned → topics stored without a map / starting point. Fix: 3-drawer map + request story at the start of each session.

@@ -13,6 +13,12 @@ Scheduler ──asks──▶ KV Cache Manager ──calls──▶ BlockPool
     └── SchedulerOutput ──▶ Model Runner ──▶ GPU
 ```
 
+## One request's journey (2026-12-07)
+
+Every topic is one step of this loop — use it for free recall ([3-drawer map](../assets/recall-map-three-questions.svg)).
+
+![One request's journey](../assets/one-request-journey.svg)
+
 ## Who decides? (the 11-23 confusion)
 
 | Question | Who decides | Who only answers / does |

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="250" viewBox="0 0 680 250" font-family="sans-serif">
+  <title>One decode step: 3 users vs 4 users</title>
+  <desc>Weights are moved once and shared; each running user's K/V is moved separately, so a 4th user makes every step longer and TPOT slower.</desc>
+  <rect width="680" height="250" fill="#ffffff"/>
+  <rect x="20" y="14" width="12" height="12" rx="2" fill="#888780"/>
+  <text x="38" y="25" font-size="12" fill="#5F5E5A">Weights (shared, moved once per step)</text>
+  <rect x="300" y="14" width="12" height="12" rx="2" fill="#D85A30"/>
+  <text x="318" y="25" font-size="12" fill="#5F5E5A">One user's K/V (not shared, moved per user)</text>
+  <text x="20" y="58" font-size="13" fill="#2C2C2A">max_num_seqs = 3 · one decode step</text>
+  <rect x="20" y="66" width="320" height="34" rx="4" fill="#888780"/>
+  <text x="180" y="88" font-size="13" text-anchor="middle" fill="#ffffff">weights</text>
+  <rect x="342" y="66" width="70" height="34" fill="#D85A30"/><text x="377" y="88" font-size="13" text-anchor="middle" fill="#ffffff">A</text>
+  <rect x="414" y="66" width="70" height="34" fill="#D85A30"/><text x="449" y="88" font-size="13" text-anchor="middle" fill="#ffffff">B</text>
+  <rect x="486" y="66" width="70" height="34" rx="4" fill="#D85A30"/><text x="521" y="88" font-size="13" text-anchor="middle" fill="#ffffff">R</text>
+  <text x="20" y="118" font-size="12" fill="#5F5E5A">→ 3 users each get 1 token</text>
+  <text x="20" y="150" font-size="13" fill="#2C2C2A">max_num_seqs = 4 · one decode step</text>
+  <rect x="20" y="158" width="320" height="34" rx="4" fill="#888780"/>
+  <text x="180" y="180" font-size="13" text-anchor="middle" fill="#ffffff">weights</text>
+  <rect x="342" y="158" width="70" height="34" fill="#D85A30"/><text x="377" y="180" font-size="13" text-anchor="middle" fill="#ffffff">A</text>
+  <rect x="414" y="158" width="70" height="34" fill="#D85A30"/><text x="449" y="180" font-size="13" text-anchor="middle" fill="#ffffff">B</text>
+  <rect x="486" y="158" width="70" height="34" fill="#D85A30"/><text x="521" y="180" font-size="13" text-anchor="middle" fill="#ffffff">R</text>
+  <rect x="558" y="158" width="70" height="34" rx="4" fill="#D85A30"/><text x="593" y="180" font-size="13" text-anchor="middle" fill="#ffffff">C</text>
+  <text x="20" y="212" font-size="12" fill="#5F5E5A">→ 4 users each get 1 token, but the step is longer → each user waits longer per token = TPOT slower</text>
+  <text x="20" y="236" font-size="11" fill="#888780">Decode is limited by moving data (memory bandwidth), not by compute. Bar lengths are illustrative, not to scale.</text>
+</svg>

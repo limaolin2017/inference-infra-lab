@@ -38,6 +38,8 @@ Use the [Issue-selection filter](ROADMAP.md#issue-selection-filter). **Do not co
 - **New concept format (2026-11-09):** one picture + at most 3 short lines + 1 question. Learn a main-path stage as concepts first, then do **one** ~15-minute code check at the end of that stage (not one per concept).
 - **Reviews and recaps too (2026-11-09 evening):** same format — pictures first, very little text. Chinese mixed with English is fine; terms stay in English.
 - **English practice (2026-11-09 evening):** end each reply with 2–3 simple, reusable English sentences (Chinese gloss in brackets).
+- **Interview answer format (2026-12-07, learner's preference):** practice answers as **concept + trade-off** ("turn it up: what gets better, what gets worse") **+ hands-on numbers** ("I ran it, measured it, here's the number"). Expect a hands-on follow-up after every theory question. Ripple practice: [knob-ripple-three-drawers](assets/knob-ripple-three-drawers.svg) — say all 3 effects before looking.
+- **Learn by running (2026-12-07):** the Colab gate is dropped; each concept gets checked against a real run where possible.
 - **Rephrase rule (2026-12-07):** when rephrasing the learner's message, give **one sentence that is both simple and natural** (not two versions), plus short word fixes.
 - **Start of session (2026-11-10):** read [CURRENT.md](CURRENT.md) first and plan review from [REVIEW_QUEUE.md](REVIEW_QUEUE.md), not from chat memory.
 - **Job-relevant first (2026-11-10):** say why a concept matters at work before quizzing; never ask about terms not yet taught; prefer questions an infra engineer meets on the job (e.g. which knob to turn for a complaint).

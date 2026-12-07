@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="430" viewBox="0 0 680 430" font-family="sans-serif">
+  <title>One request's journey through vLLM</title>
+  <desc>Eight steps of request R, each tagged with its drawer: can it fit (teal), who runs (purple), how fast (coral). Static copy of the 2026-12-07 stepper.</desc>
+  <rect width="680" height="430" fill="#ffffff"/>
+  <rect x="20" y="12" width="12" height="12" rx="2" fill="#1D9E75"/><text x="38" y="23" font-size="12" fill="#5F5E5A">Can it fit?</text>
+  <rect x="130" y="12" width="12" height="12" rx="2" fill="#7F77DD"/><text x="148" y="23" font-size="12" fill="#5F5E5A">Who runs?</text>
+  <rect x="240" y="12" width="12" height="12" rx="2" fill="#D85A30"/><text x="258" y="23" font-size="12" fill="#5F5E5A">How fast?</text>
+  <g font-size="12">
+    <rect x="20" y="40" width="8" height="38" fill="#7F77DD"/>
+    <text x="38" y="56" font-weight="500" fill="#2C2C2A">1. R arrives</text>
+    <text x="38" y="72" fill="#5F5E5A">Joins the back of waiting. A and B are already running. (Scheduler)</text>
+    <rect x="20" y="86" width="8" height="38" fill="#1D9E75"/>
+    <text x="38" y="102" font-weight="500" fill="#2C2C2A">2. Enough free blocks for R?</text>
+    <text x="38" y="118" fill="#5F5E5A">Egg = 2 × layers × KV heads × head_dim × bytes; prompt needs N blocks of block_size tokens.</text>
+    <rect x="20" y="132" width="8" height="38" fill="#7F77DD"/>
+    <text x="38" y="148" font-weight="500" fill="#2C2C2A">3. R moves to running</text>
+    <text x="38" y="164" fill="#5F5E5A">A free seat under max_num_seqs → R gets its blocks.</text>
+    <rect x="20" y="178" width="8" height="38" fill="#D85A30"/>
+    <text x="38" y="194" font-weight="500" fill="#2C2C2A">4. Prefill → first token (TTFT)</text>
+    <text x="38" y="210" fill="#5F5E5A">Computes + writes all prompt K/V. Compute-bound. Knobs: max_num_batched_tokens, chunked prefill.</text>
+    <rect x="20" y="224" width="8" height="38" fill="#D85A30"/>
+    <text x="38" y="240" font-weight="500" fill="#2C2C2A">5. Decode → 1 token per step (TPOT)</text>
+    <text x="38" y="256" fill="#5F5E5A">Moves weights again + every running user's K/V; writes 1 new K/V each. Memory-bound.</text>
+    <rect x="20" y="270" width="8" height="38" fill="#1D9E75"/>
+    <text x="38" y="286" font-weight="500" fill="#2C2C2A">6. A needs a new block, 0 free</text>
+    <text x="38" y="302" fill="#5F5E5A">The only trigger for preemption: a running request needs a block and none is free.</text>
+    <rect x="20" y="316" width="8" height="38" fill="#7F77DD"/>
+    <text x="38" y="332" font-weight="500" fill="#2C2C2A">7. Preemption (FCFS)</text>
+    <text x="38" y="348" fill="#5F5E5A">Kick the last in running (R). R's blocks → free queue, A takes one. R → front of waiting.</text>
+    <rect x="20" y="362" width="8" height="38" fill="#888780"/>
+    <text x="38" y="378" font-weight="500" fill="#2C2C2A">8. The loop</text>
+    <text x="38" y="394" fill="#5F5E5A">Fit → seat → prefill (TTFT) → decode (TPOT) → out of blocks → preempt → recompute later (slow p99 user).</text>
+  </g>
+  <text x="20" y="420" font-size="11" fill="#888780">Every topic learned so far is one step of this loop.</text>
+</svg>
