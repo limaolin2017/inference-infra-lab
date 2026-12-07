@@ -122,3 +122,6 @@ Learner's decision. [CURRENT.md § 4-week public project](CURRENT.md); new rules
 
 ## [2026-12-07] review | Connect topics: request journey + knob ripple; `max_num_seqs` ripple 2 Miss + 1 Partial → right (guided)
 New pictures [one-request-journey](assets/one-request-journey.svg) (in [components](components/README.md)), [knob-ripple-three-drawers](assets/knob-ripple-three-drawers.svg) and [decode-step-3-vs-4-users](assets/decode-step-3-vs-4-users.svg) (in [max-num-seqs](concepts/max-num-seqs.md), [memory-bound-and-batching](concepts/memory-bound-and-batching.md)). See [journal/2026-12-07.md § Part 4](journal/2026-12-07.md).
+
+## [2026-12-07] review | Session end — next session continues the knob ripple (learner liked it)
+See [CURRENT.md § Next session](CURRENT.md).
