@@ -73,6 +73,9 @@
 | 12-04 | 没看懂第二问，能用中文解释吗? | Question wording (Q2) | journal 12-04 |
 | 12-04 | 我已经错了五次了么? | Mistake count (weight vs KV quant) | [MISTAKES.md](MISTAKES.md) |
 | 12-04 | 鸡蛋指的是 token 吗? | Egg = one token's K/V | [kv-cache-memory](concepts/kv-cache-memory.md) |
+| 12-07 | 今天来复习一下，看看进度 | Progress | journal 12-07 |
+| 12-07 | 想回忆的时候回忆不起来学过什么知识点，为什么? | Learning method: free recall vs cued recall | journal 12-07 § Part 2, [recall-map](assets/recall-map-three-questions.svg) |
+| 12-07 | 你问我问题我反而能答对，自己回忆却不行，这很诡异，为啥? (2nd time, new words) | Same — hash-map analogy: question = key; free recall needs a key list | journal 12-07 § Part 2 |
 
 ## English questions
 
@@ -90,6 +93,8 @@
 | 11-30 | (word fixes, part 4) Git → **gap**; 艺术贡献 → **issue / PR contribution**; "10 个 vLLM issue" → what counts is **merged PRs** | — |
 | 11-30 | (word fixes) tramp → **trap** (tramp = 流浪汉); preview → **prefill** (again); QA → **K/V**; Kiwi Cash / KVK → **KV cache**; "多放两倍" → **about twice as many tokens** | — |
 | 12-04 | (word fixes) dim → **head_dim**; preemp → **preempted**; "L 的最前面" → **the front of the waiting queue** | — |
+| 12-07 | (word fixes) cuz → **because** (at work); "rather KV cache" → **not the KV cache**; shechduler → **Scheduler**; 分配 → **schedule / assign**; ttof → **TPOT**; agres → **knobs**; run queue → **`running`**; preempt → **preemption** (noun); max num seques → **`max_num_seqs`**; thats → **that's** | — |
+| 12-07 | "I prefer natural English and simple English both" → then "No, use simple and natural in one sentence" | Rule: rephrase as **one sentence that is both simple and natural**, not two versions |
 
 ## Confidence checks ("对吗? / 我的理解对吗?")
 
@@ -141,8 +146,11 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 | 12-01 | p50 = sort, take the middle = median — 对吗? | Right | later day |
 | 12-01 | 1 token = 1 egg = head_dim × 2 × KV heads × bytes — 对吗? | Partial (missed `layers`) | 12-04 ✅ (formula right) |
 | 12-04 | 权重变小，不影响 token 的 kv cache — 对吧? | Right | later day, with a trap |
+| 12-04 → 12-07 | (re-check with a trap) weights → 4-bit, egg smaller? | **Right, trap spotted** | — |
+| 12-07 | 知识点太碎了，we cannot connect them together, right? | Right (+ no starting point) | — |
+| 12-07 | 会把 D 踢出去吧? (FCFS trap) | Right | — |
 
-**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt). 12-01: 4 (3 right, 1 partial). 12-04: 1 (right).
+**Pattern:** 14 confidence checks on 11-23: 4 right, 9 partial, 1 miss. Even the right ones need a re-check. 11-23 evening: 2 (1 mostly right, 1 miss). 11-24: 5, all right (2 guided). 11-26: 4 (2 right, 1 partial, 1 miss). 11-27: 3 (2 right — 1 unsure, 1 mostly right). 11-30: 6 (4 right — 3 guided, 1 right idea, 1 miss on a doubt). 12-01: 4 (3 right, 1 partial). 12-04: 1 (right). 12-07: 2 (both right).
 
 **11-24 re-check of the 11-23 rows:** `kv_cache_manager` role ✅ · missing K/V 2 ✅ · bits vs bytes ❌ · shrinking weights = quantization ✅ · K/V read per user ✅ · long prompt → slow TTFT ✅ (implicit) · chunked prefill one step ✅ (first token ±1 step) · new C preempts B — not re-asked (11-26: ❌ again as "D comes") · 4 users → × 4 — not re-asked.
 
@@ -155,3 +163,4 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 - **Question wording** (11-30): Q7, Q8, Q10c, Q11 needed Chinese or a re-split → give the Chinese version up front for multi-part questions.
 - **Weight quant vs KV cache quant** (11-30): Q7 asked 3× (meaning, Chinese, exact answer); learner flagged it as rusty. 12-04: needed Chinese again; asked what "egg" means and how many times it was wrong.
 - **Why it matters at work** (12-04): asked whether the formula is used on the job — explain the work use before quizzing.
+- **Free recall** (12-07, asked twice): can answer cued questions but cannot list what was learned → topics stored without a map / starting point. Fix: 3-drawer map + request story at the start of each session.

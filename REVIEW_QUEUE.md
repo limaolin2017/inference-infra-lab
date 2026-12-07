@@ -4,6 +4,19 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-12-07 — Monday review: 3/3 right, traps 2/2; free recall gap found — no formal pass
+
+Full log: [journal/2026-12-07.md](journal/2026-12-07.md). New picture: [recall-map-three-questions](assets/recall-map-three-questions.svg).
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| **Free recall** (**new**, learner-raised) | "回忆不起来学过什么，但你问我反而能答对" — cued answers right, free listing fails | **Gap** — first no-hint story: right skeleton and order, details missing | Next session start: tell the request story on a blank 3-drawer map, no hints (2 min) |
+| Weight quant vs egg size (2 full misses before) | 🪤 4-bit trap: "只把权重量化，KV cache 不会变小" | **Right, first try, trap spotted** | Later day: inside a capacity question |
+| Why preempted → **front** of `waiting` | "M 的前面，因为 FCFS 先来先服务" | **Right, first try, with reason** (G closed) | — |
+| FCFS victim ≠ requester | 🪤 "B preempts itself" → "D 踢出去，D 排最后" | **Right, first try, trap spotted** | — (did not say B then gets D's freed block; fold into a later case) |
+| Prefill → TTFT, decode → TPOT | Fill-in "prefill, decode" | **Right, first try** | — |
+| Story details | Missed `waiting` / `running`, preemption, knob names until asked; all 4 fill-ins then right | **Right with blanks (cued)** | Next session: story with no blanks |
+
 ## 2026-12-04 — Friday restart after 2 days off (+ 12-01, synced late) — no formal pass
 
 Full logs: [journal/2026-12-04.md](journal/2026-12-04.md), [journal/2026-12-01.md](journal/2026-12-01.md). 12-01 ended with overload → consolidation; 12-04 review only, no traps.

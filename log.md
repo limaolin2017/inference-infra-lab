@@ -113,3 +113,6 @@ Synced late (on 12-04) from project memory. See [journal/2026-12-01.md](journal/
 
 ## [2026-12-04] review | Restart after 2 days off: formula right first try; FCFS victim ≠ requester right first try; weight vs KV quant egg-size miss → fill-in right
 New picture [weight-quant-vs-kv-quant](assets/weight-quant-vs-kv-quant.svg) in [kv-cache-memory](concepts/kv-cache-memory.md). See [journal/2026-12-04.md](journal/2026-12-04.md).
+
+## [2026-12-07] review | 3/3 right, traps 2/2 (weight quant 4-bit, FCFS self-preempt); free-recall gap → 3-drawer map + request story
+New picture [recall-map-three-questions](assets/recall-map-three-questions.svg); new rules in [LEARNING_PROTOCOL § 3](LEARNING_PROTOCOL.md) (free recall first; one simple + natural rephrase). See [journal/2026-12-07.md](journal/2026-12-07.md).

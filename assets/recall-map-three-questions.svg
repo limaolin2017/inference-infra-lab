@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" font-family="sans-serif">
+  <title>Recall map: one request, three questions</title>
+  <desc>Three drawers (can it fit, who runs, how fast) with their topics, and one request's story that links them in order.</desc>
+  <rect width="680" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888780"/></marker>
+  </defs>
+  <rect x="270" y="14" width="140" height="34" rx="4" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+  <text x="340" y="36" font-size="14" font-weight="500" text-anchor="middle" fill="#2C2C2A">One request</text>
+  <line x1="300" y1="48" x2="125" y2="70" stroke="#888780" stroke-width="1"/>
+  <line x1="340" y1="48" x2="340" y2="70" stroke="#888780" stroke-width="1"/>
+  <line x1="380" y1="48" x2="555" y2="70" stroke="#888780" stroke-width="1"/>
+  <g>
+    <rect x="20" y="70" width="210" height="150" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="36" y="96" font-size="15" font-weight="500" fill="#085041">1. Can it fit?</text>
+    <text x="36" y="114" font-size="12" fill="#0F6E56">memory · 放得下吗</text>
+    <text x="36" y="140" font-size="12" fill="#085041">KV per-token formula</text>
+    <text x="36" y="160" font-size="12" fill="#085041">block_size vs block_bytes</text>
+    <text x="36" y="180" font-size="12" fill="#085041">gpu_memory_utilization</text>
+    <text x="36" y="200" font-size="12" fill="#085041">weight quant vs KV quant</text>
+  </g>
+  <g>
+    <rect x="235" y="70" width="210" height="150" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="251" y="96" font-size="15" font-weight="500" fill="#3C3489">2. Who runs?</text>
+    <text x="251" y="114" font-size="12" fill="#534AB7">scheduler · 谁先跑</text>
+    <text x="251" y="140" font-size="12" fill="#3C3489">waiting / running</text>
+    <text x="251" y="160" font-size="12" fill="#3C3489">preemption, FCFS victim</text>
+    <text x="251" y="180" font-size="12" fill="#3C3489">front of waiting</text>
+    <text x="251" y="200" font-size="12" fill="#3C3489">max_num_seqs</text>
+  </g>
+  <g>
+    <rect x="450" y="70" width="210" height="150" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+    <text x="466" y="96" font-size="15" font-weight="500" fill="#712B13">3. How fast?</text>
+    <text x="466" y="114" font-size="12" fill="#993C1D">speed · 多快</text>
+    <text x="466" y="140" font-size="12" fill="#712B13">prefill vs decode</text>
+    <text x="466" y="160" font-size="12" fill="#712B13">TTFT vs TPOT</text>
+    <text x="466" y="180" font-size="12" fill="#712B13">max_num_batched_tokens</text>
+    <text x="466" y="200" font-size="12" fill="#712B13">chunked prefill · p50/p99</text>
+  </g>
+  <text x="20" y="252" font-size="13" font-weight="500" fill="#2C2C2A">The story that links them (一个请求的一生)</text>
+  <g font-size="12">
+    <rect x="20" y="266" width="118" height="54" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="79" y="288" text-anchor="middle" fill="#3C3489">arrives →</text>
+    <text x="79" y="306" text-anchor="middle" fill="#3C3489">waiting</text>
+    <rect x="152" y="266" width="118" height="54" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="211" y="288" text-anchor="middle" fill="#085041">enough free</text>
+    <text x="211" y="306" text-anchor="middle" fill="#085041">blocks?</text>
+    <rect x="284" y="266" width="118" height="54" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+    <text x="343" y="288" text-anchor="middle" fill="#712B13">running: prefill</text>
+    <text x="343" y="306" text-anchor="middle" fill="#712B13">→ TTFT</text>
+    <rect x="416" y="266" width="118" height="54" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+    <text x="475" y="288" text-anchor="middle" fill="#712B13">decode, 1 token</text>
+    <text x="475" y="306" text-anchor="middle" fill="#712B13">per step → TPOT</text>
+    <rect x="548" y="266" width="112" height="54" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="604" y="288" text-anchor="middle" fill="#3C3489">no block →</text>
+    <text x="604" y="306" text-anchor="middle" fill="#3C3489">preemption</text>
+  </g>
+  <line x1="138" y1="293" x2="150" y2="293" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="270" y1="293" x2="282" y2="293" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="402" y1="293" x2="414" y2="293" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="534" y1="293" x2="546" y2="293" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="20" y="352" font-size="12" fill="#5F5E5A">Free recall habit (12-07): start each session by telling this story with no hints.</text>
+  <text x="20" y="372" font-size="12" fill="#5F5E5A">Stuck? Ask the 3 questions — each one opens a drawer. Knobs tune the story: max_num_seqs, max_num_batched_tokens.</text>
+</svg>
