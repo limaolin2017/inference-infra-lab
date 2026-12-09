@@ -4,6 +4,18 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-12-09 — Q4 partial; system integration gap
+
+Full log: [journal/2026-12-09.md](journal/2026-12-09.md). No formal pass.
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| Token budget → TTFT / TPOT | 2048 → 8192: TTFT faster, TPOT faster because KV is shared | **Partial**; typical existing-user TPOT direction and mechanism wrong | Fresh mixed prefill/decode case later, with no hint |
+| Chunked prefill / step latency | After 20 vs 60 ms example: “把d拆开算，这样20ms就能拿到”; forgot the concept name and link | **Right, guided** for A; D's perspective open | Ask why smaller chunks can help A but hurt D; use same request journey |
+| Batching vs prefix caching | Thought the independent requests share prefill KV | **Gap** | Identify what is shared and what is not, without hints |
+| System integration / free recall | “学了很多概念，但是拼不到一起去” | **Learner-raised gap** | One scenario, one step at a time: A/B/C decode, D waiting, max_num_seqs=3, budget=8192, KV ample. Can D enter running? |
+| Week 1 capacity | Config shown by assistant; learner prediction unanswered | **Open** | Find formula fields, predict, run when GPU available |
+
 ## 2026-12-07 — Monday review: 3/3 right, traps 2/2; free recall gap found — no formal pass
 
 Full log: [journal/2026-12-07.md](journal/2026-12-07.md). New picture: [recall-map-three-questions](assets/recall-map-three-questions.svg).
