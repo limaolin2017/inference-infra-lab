@@ -13,7 +13,7 @@
 
 | Pattern | Wrong (total) | Since 11-24 pt 2: Miss / Partial | Worst items | What it means |
 | --- | --- | --- | --- | --- |
-| **B. Direction / cause → effect** ("raise or lower?", "need vs fix") | **28** | 4 / 4 | `max_num_batched_tokens` 5× (last right 11-24, no hint), WAITING gate 4×, side-by-side causes 4× (11-30 trap), preemption trigger 2× (right first try 11-27), `block_bytes` = result of 2 factors 3× (11-30 trap), why lowering the knob helps 2× (11-30) | Knows the parts, flips which way a knob moves the result |
+| **B. Direction / cause → effect** ("raise or lower?", "need vs fix") | **29** | 4 / 5 | `max_num_batched_tokens` 6× (last right 11-24, no hint), WAITING gate 4×, side-by-side causes 4× (11-30 trap), preemption trigger 2× (right first try 11-27), `block_bytes` = result of 2 factors 3× (11-30 trap), why lowering the knob helps 2× (11-30) | Knows the parts, flips which way a knob moves the result |
 | **A. Roles: who owns / does what** | **26** | 4 / 5 | chunked prefill "alternating" 3× (11-30), who builds / uses `slot_mapping` 2× (11-24), which knob owns tokens vs requests 1× (11-24), evict meaning 3×, preempt unit 2×, preempt: blocks freed / what is reset 4× (11-27), who is preempted under FCFS (the last, maybe itself) 2× (11-26, 11-30 trap) | Mixes up which component or field does the job |
 | **C. Formula details** | 11 | 1 / 2 | offset = remainder 2×, bits vs bytes 2×, last-block waste vs `block_size` 1× (11-27) | Small steps inside a rule (now: assistant does arithmetic) |
 | **F. GPU / memory concepts** | 23 | 3 / 8 | prefill / decode also **write** K/V 1× (11-30), batching shares weights, not KV 3×, compute vs load 3×, weight quant vs KV cache quant — weights shrink the egg? 4× (12-01 trap M, 12-04 P), decode moves weights every step 3× (11-30), "prefill moves no data" 1× (11-27 M) | First-time misconceptions, mostly fixed |
@@ -21,7 +21,7 @@
 | **E. Next-day recall** | 4 | 1 / 1 | 3 Scheduler parts; KV formula not recalled 3× (11-23, 11-30, 12-01 P) — right first try 12-04 | Learned, then forgot after a day |
 | *G. Reason missing (tag)* | *8* | *0 / 4* | why preempted → front (12-04; reason right 12-07); chunking helps A "same time → faster" (11-30; real: shorter steps); many users → TPOT mechanism 2× (11-23, 11-24); chunked → TTFT 11-23; knob TPOT cost 11-23 eve; "more compute for decode" 11-24; prefill compute-bound reason "prompt 塞到显存" 11-27 | Right conclusion, but the reason is missing or explains something else. Ask: *what changed, and why does that change the result?* |
 
-**Top weak points:** **B** (27) and **A** (25), recounted 12-04 (12-01 + 12-04 added to F, E, D). **12-07 parts 1–3: no new Miss / Partial** (3/3 right, traps 2/2; fill-ins right). **Part 4 (`max_num_seqs` ripple): B +1 (M), A +1 (P), F +2 (M, P)** → B 28, A 26, F 23. New non-counted gap: **free recall** (cued answers right, cannot list topics alone) → see [REVIEW_QUEUE](REVIEW_QUEUE.md). Watch tag **G**. Review questions should test *direction* ("which way, and why?") and *roles* ("who decides / who does it?") first.
+**Top weak points:** **B** (27) and **A** (25), recounted 12-04 (12-01 + 12-04 added to F, E, D). **12-07 parts 1–3: no new Miss / Partial** (3/3 right, traps 2/2; fill-ins right). **Part 4 (`max_num_seqs` ripple): B +1 (M), A +1 (P), F +2 (M, P)** → B 28, A 26, F 23. **12-09 Q4: B +1 (P) → B 29, A 26, F 23.** KV-sharing misconception is cross-referenced to F, not counted twice. The learner also reports a system-integration gap (not a separate graded miss). New non-counted gap: **free recall** (cued answers right, cannot list topics alone) → see [REVIEW_QUEUE](REVIEW_QUEUE.md). Watch tag **G**. Review questions should test *direction* ("which way, and why?") and *roles* ("who decides / who does it?") first.
 
 ## Trap log (from 2026-11-30, learner's idea)
 
@@ -43,7 +43,7 @@ About 1 in 3 questions has a wrong fact in the setup, unannounced. Pass = learne
 
 | Area | Item | Pattern | Wrong | Dates wrong | Last right |
 | --- | --- | --- | --- | --- | --- |
-| Scheduler | `max_num_batched_tokens` direction (TTFT vs TPOT) — also thought it is a memory setting | B | 5 | 11-10, 11-11, 11-13*, 11-16, 11-23 | **11-24 (reverse case, first try, no hint)** |
+| Scheduler | `max_num_batched_tokens` direction (TTFT vs TPOT) — also thought it is a memory setting | B | 6 | 11-10, 11-11, 11-13*, 11-16, 11-23, 12-09 (P: TTFT right, TPOT wrong; thought batching shares KV) | **11-24 (reverse case, first try, no hint)**; 12-09 shorter step for A right (guided) |
 | Scheduler | WAITING gate after preemption | B | 4 | 11-05?, 11-09, 11-10, 11-11 | 11-13 (guided) |
 | Scheduler | `max_num_seqs` vs running requests — 12-07: "who runs — no change" when raised (more seats, shorter `waiting`) | B | 2 | 11-09, 12-07 (M) | 11-24 (E waits, first try) |
 | Scheduler | Which knob: tokens per step (`max_num_batched_tokens`) vs requests per step (`max_num_seqs`) — long doc is 1 request; 12-07: `max_num_seqs` ↑ → "prefill pressure" (real: each decode step reads every running user's K/V — mechanism slip 3rd) | A | 2 | 11-24 (M), 12-07 (P) | 12-07 (restated with the bar picture, guided, cc) |
