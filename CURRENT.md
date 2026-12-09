@@ -1,6 +1,6 @@
 # Current — Read This First
 
-**Last reviewed:** 2026-12-07 (project chat, Monday: review 3/3, traps 2/2; free-recall gap → request story; **job-first plan, gate dropped**; `max_num_seqs` ripple)  
+**Last reviewed:** 2026-12-09 (Q4 Partial → shorter mixed steps understood with guidance; learner reports concepts do not connect; request-journey review, Week 1 still open)  
 **Goal (changed 2026-12-07):** **land an AI infra / inference engineer job first** — deep understanding of everything is future work. Means: interview-level concepts + **public proof** (run, benchmark, tune, deploy vLLM).  
 **Hardware:** No owned or continuously available GPU. **Google Colab free GPU is an optional, availability-dependent way to run short NVIDIA tests.** Never require it for CPU core work.
 
@@ -13,7 +13,7 @@
 
 The request-path trace below is the background for items 1 and 3.
 
-## Status board — mastered / gap / unclear (updated 2026-12-07)
+## Status board — mastered / gap / unclear (updated 2026-12-09)
 
 Update this board at every session close. Copy kept in project memory.
 
@@ -25,6 +25,7 @@ Update this board at every session close. Copy kept in project memory.
 | Scheduler | Token budget, preemption, Waiting gate (guided); 3 parts; **Scheduler decides, not `kv_cache_manager` (first try 11-24, 11-26)**; **FCFS preempts the last in `running` (first try 11-24)**; preempted → front of `waiting` (11-26 with a front/back prompt); preempted request's blocks are freed → recompute (restated 11-24); **preemption trigger right first try, no hint + fill-in own words (11-27)**; **preempted → front, first try, no hint (11-27)**; why recompute right (11-27); **preempted blocks → free queue, first try, no hint (11-30, 12-04)**; **FCFS victim ≠ requester right first try, no hint (12-04: K needs → L leaves); with a trap "B preempts itself" spotted (12-07)**; **why front of `waiting` with the reason (FCFS, came first) first try (12-07)** | Independent `schedule()` trace + CPU test; `add_request` vs `prepend_request` names; trigger re-check on another day; say that the requester then gets the victim's freed block (not said 12-07) | — |
 | Model Runner | `input_ids` / `positions` (guided) | Find `positions` / `slot_mapping` in source alone | Chunked prefill details |
 | Prefill / decode (item 2) | Long prompt → slow TTFT; raise `max_num_batched_tokens` → faster TTFT, cost TPOT; **reverse case (chat users stutter → lower) direction + cost right first try, no hint (11-24)**; chunked prefill = one step with a prefill chunk + others' decode (11-24); first token at the end of the last chunk (restated); batching shares weights, not K/V → still mostly memory-bound at 50 (own words 11-24); **[`max_num_seqs`](concepts/max-num-seqs.md) taught 11-24: new request waits, never preempts (first try); many users → lower it, cost TTFT (first try)**; **TTFT / prefill compute-bound, TPOT / decode memory-bound — direction first try, no hint (11-27; right again 11-30, then doubted)**; decode **reads** old K/V (fill-in, first try 11-30); A's K/V grows from its own tokens (own words 11-30); **prefill → TTFT, decode → TPOT (fill-in first try 12-07)** | Reasons alone: prefill = weights moved once, used for all prompt tokens (said "prompt 塞到显存" 11-27); decode = weights **every step** + all K/V (said "once" 11-27); reasons in own words first try ("shorter step", not "more compute for decode"); `max_num_seqs` mechanism first try (each step reads every running user's K/V — missed 3×: 12-07 "prefill pressure"; restated right with the bar picture); `max_num_seqs` ↑ → all 3 drawers (12-07: fit "compute?" M, runs "no change" M); pick the right knob in a mixed case (missed 11-24); **write** step in prefill / decode (missed 11-30) | Compute vs load wording (prefill computes, decode reads); two side-by-side causes linked as cause → effect (3×); tokens per step vs requests per step (which knob owns what); **"prefill moves no data" (Miss 11-27) — both move data, bound = which takes longer**; HBM vs SRAM called fast / slow "compute" (they are storage); **chunked prefill pictured as alternating (3rd time 11-30)**; "lowering the knob gives decode more compute" (2nd, real: shorter step); side-by-side causes (trap missed 11-30) |
+| System integration (12-09) | Guided: shorter mixed steps help existing decode users receive tokens sooner | Independently explain the request journey and predict the two latency effects of a knob change | Forgot chunked prefill; mixed up batching and prefix cache reuse; cannot yet connect concepts without cues |
 | Benchmark / profiling (item 4) | [p50 vs p99](concepts/p50-vs-p99-latency.md) taught 11-30; **understood 12-01** (Q1b "600/30/… → p50 rises" first try, no hint; chunked prefill on → p99 drops, p50 unchanged) | Public, rerunnable benchmark; profiling; throughput vs latency, goodput / SLO, queue depth / KV usage (concepts) | — (p50 / p99 understood 12-01; re-check on a TTFT case) |
 
 **Formal passes:** 0. All answers so far are guided.
@@ -35,7 +36,7 @@ The concepts-first gate below is **dropped**: learn by running. Each week ends w
 
 | Week | Build | Proves | Status |
 | --- | --- | --- | --- |
-| 1 | Run vLLM on Colab (Qwen2.5-0.5B-Instruct); predict KV size / blocks from `config.json`; check against the startup log | Can it fit? | Step 1 (find the config fields) asked, open |
+| 1 | Run vLLM on Colab (Qwen2.5-0.5B-Instruct); predict KV size / blocks from `config.json`; check against the startup log | Can it fit? | Step 1: config fields shown 12-09; learner prediction open; no GPU run |
 | 2 | Benchmark TTFT / TPOT / p99 while changing `max_num_seqs`, `max_num_batched_tokens`, chunked prefill | How fast + who runs | — |
 | 3 | Docker setup + a CI test + README with charts | Deploy + testing | — |
 | 4 | CV, 3 interview stories in English, search live Spain-eligible roles, apply | Getting hired | — |
@@ -82,6 +83,12 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 ## Next session
 
+**Resume 12-09 here (Chinese, one question at a time):** A/B/C are decoding; D is waiting with an 8000-token prompt; enough KV space; `max_num_seqs=3`, `max_num_batched_tokens=8192`. Can D enter `running` now? Why? Continue the same scenario after the answer. Reuse [one-request-journey](assets/one-request-journey.svg). Connect each concept when it acts; do not jump to unrelated questions. Then resume Week 1 config / prediction / real run. Keep review brief (~20 min); do not reintroduce a mastery gate.
+
+**Pending from today:** D's perspective (four 20 ms chunks vs one 60 ms step; illustrative only); retest Q4 on a fresh case later, not immediately after a hint.
+
+### Earlier review queue (use only as needed in the same journey)
+
 **Question rules:** full setup first (11-26); **traps ~1 in 3, unannounced** (11-30, log in [MISTAKES § Trap log](MISTAKES.md)); **Chinese version up front** for multi-part questions (11-30, needed again 12-04); split dense questions early; check example numbers first; **say why it matters at work** before quizzing (12-04 question). Keep sessions small after the 12-01 overload: ~3 questions, then stop.
 
 0. **Free recall first (new 12-07, 2 min, no hints):** blank [3-drawer map](assets/recall-map-three-questions.svg) — learner tells one request's story ([journey](assets/one-request-journey.svg) as the answer key).
@@ -100,11 +107,11 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 **Big picture (agreed 11-30):** [daily-work map](SKILL_MAP.md) — concepts first in the order areas 1–3 → 4 → 6 → 5; code reading after concepts (first trace: BlockPool `popleft_n`, warm-up question in [journal 11-30 § Part 4](journal/2026-11-30.md)). Contributions are a side effect of the main line.
 
-## Latest session close (2026-12-07, parts 1–4)
+## Latest session close (2026-12-09)
 
-- **New fact:** traps 2/2 and 3/3 right (weight quant vs egg size, why front, FCFS victim); first no-hint request story; **priority changed to job-first** and the Colab gate dropped — 4-week public project agreed.
-- **Gap:** free recall; the decode-step K/V read ("完全没想起来") and the `max_num_seqs` ripple (2 Miss + 1 Partial, mechanism slip 3rd); says "compute" where it is memory / bandwidth.
-- **Next action:** *Next session* 0 → 0a → 0c (Week 1 step 1). Full log: [journal/2026-12-07.md](journal/2026-12-07.md).
+- **New fact:** shorter mixed steps help the existing decode user receive the next token sooner (guided).
+- **Gap:** Q4 Partial; batching vs prefix cache reuse, chunked prefill recall, and the connection between Scheduler, step latency, TTFT and TPOT. Learner explicitly reports concepts do not connect.
+- **Next action:** resume the single-request admission question above, then Week 1 config prediction and real run; no new mastery gate. Full log: [journal/2026-12-09.md](journal/2026-12-09.md).
 
 Older session closes live in [journal/](journal/) — one file per day.
 
