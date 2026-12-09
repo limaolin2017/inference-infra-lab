@@ -85,7 +85,6 @@
 | 12-07 | When you said "interviewers ask about trade-offs", did it come from community interview reports? | Source check — no; searched afterwards | journal 12-07 § Part 4 |
 | 12-07 | "trade-offs, hands-on experience, hands-on follow-ups" — 中文解释一下 | Interview answer format → saved as a preference | [LEARNING_PROTOCOL § 3](LEARNING_PROTOCOL.md) |
 | 12-07 | 没看懂这一步 (each decode step reads every user's K/V) | Decode step / `max_num_seqs` mechanism | [max-num-seqs](concepts/max-num-seqs.md), [decode-step bar](assets/decode-step-3-vs-4-users.svg) |
-
 | 12-09 | 重新阅读 repo，看目前进度和 gap | Progress audit / job-first plan | [journal 12-09](journal/2026-12-09.md) |
 | 12-09 | 我有点懵，搞不清楚变快变慢的关系，慢点儿讲 | Token budget → mixed-step latency → TTFT/TPOT | [journal 12-09](journal/2026-12-09.md) |
 | 12-09 | 忘了 chunked prefill；学了很多概念，但拼不到一起去；还没理解它们如何一起工作 | System integration; continuous request journey | [journal 12-09](journal/2026-12-09.md), [LEARNING_PROTOCOL](LEARNING_PROTOCOL.md) |
