@@ -6,7 +6,7 @@ Read this first to find a page. Updated on every change. Rules: [CLAUDE.md](CLAU
 
 | Page | Summary |
 | --- | --- |
-| [CURRENT.md](CURRENT.md) | Goal (job-first, 12-07), 4-week public project, status board, next request-journey question (12-09) |
+| [CURRENT.md](CURRENT.md) | Goal (job-first, 12-07), 4-week public project, status board, next token-budget question (12-10) |
 | [REVIEW_QUEUE.md](REVIEW_QUEUE.md) | Confusions to retest, newest first |
 | [QUESTIONS.md](QUESTIONS.md) | Every learner question by topic — shows unclear areas |
 | [MISTAKES.md](MISTAKES.md) | What was wrong and how many times; weak points by pattern |
@@ -19,7 +19,7 @@ Read this first to find a page. Updated on every change. Rules: [CLAUDE.md](CLAU
 | Page | Summary |
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | Priorities, trunk-first rule, Issue-selection filter, no-GPU plan |
-| [LEARNING_PROTOCOL.md](LEARNING_PROTOCOL.md) | Session format, continuous request journey (12-09), review split, evidence rules |
+| [LEARNING_PROTOCOL.md](LEARNING_PROTOCOL.md) | Session format, concept-first linking and direct sync (12-10), review split, evidence rules |
 
 ## Components (vLLM parts: owns / decides / answers / called by)
 
