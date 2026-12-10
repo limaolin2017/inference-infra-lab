@@ -4,6 +4,16 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-12-10 — Morning P0 checkpoint
+
+Full log: [journal/2026-12-10.md](journal/2026-12-10.md). No formal pass.
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| TPOT direction | Long unchunked prefill delays A; answered TPOT decreases | **Miss**, corrected | Fresh case: longer gap between output tokens → which way does TPOT move? |
+| Chunked prefill → latency trade-off | A TPOT down, B TTFT up | **Correct, guided context**; reason not independently stated | Explain why in a fresh case; directions are workload-dependent |
+| Chunked prefill + token budget | A/B decode 1 each, C prompt 12, budget 6 | **Open** | Predict first-step allocations and number of prefill steps for C |
+
 ## 2026-12-09 — Q4 partial; system integration gap
 
 Full log: [journal/2026-12-09.md](journal/2026-12-09.md). No formal pass.
