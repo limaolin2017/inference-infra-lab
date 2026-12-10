@@ -34,6 +34,7 @@ Use the [Issue-selection filter](ROADMAP.md#issue-selection-filter). **Do not co
 - **Traps (2026-11-30, learner's idea):** about 1 in 3 questions has a wrong fact in the setup, unannounced, taken from known weak points ([MISTAKES.md](MISTAKES.md)). The learner should say "the setup is wrong, because ___". Log spotted / missed in [MISTAKES.md § Trap log](MISTAKES.md). Trap-free questions must state every needed fact (e.g. the old dtype).
 - **Chinese up front (2026-11-30):** for questions with several parts, give the Chinese version with the English one.
 - **Free recall first (2026-12-07, learner's question):** cued answers are not free recall. Start each session with a 2-minute no-hint story of one request on the blank [3-drawer map](assets/recall-map-three-questions.svg) (*can it fit? / who runs? / how fast?*); then fill the gaps. When teaching a new concept, first say which drawer it goes in.
+- **Concept review before linking (2026-12-10, learner's preference):** briefly review one familiar concept, then connect it to the next in a shared scenario. Do not introduce unrelated new concepts during consolidation.
 - **Request journey first (2026-12-09, learner-raised integration gap):** use one continuous request scenario and the same [request journey picture](assets/one-request-journey.svg). Start at arrival; ask one decision in Chinese at a time; follow Scheduler → KV allocation → GPU step → next scheduling round. Attach familiar concepts only at the step where they act. Test links and trade-offs, not just definitions. When stuck, split the question into one user's perspective and one cause at a time. Keep review short (~20 min) and spend the remaining study time on real runs / evidence. This does not restore the Colab gate.
 - **When stuck (2026-11-09):** draw one picture, shrink the numbers to the smallest case that still shows the idea (e.g. `block_size = 4`), then ask one more question of the same type. Do not add more text first.
 - **New concept format (2026-11-09):** one picture + at most 3 short lines + 1 question. Learn a main-path stage as concepts first, then do **one** ~15-minute code check at the end of that stage (not one per concept).
@@ -64,7 +65,7 @@ Use the [Issue-selection filter](ROADMAP.md#issue-selection-filter). **Do not co
 - **If incorrect or unsure:** give one brief explanation and, if useful, one quick check. Mark Partial/Miss if the understanding still needs guidance. Record the precise confusion in [REVIEW_QUEUE.md](REVIEW_QUEUE.md) for a fresh check **next day or later**, instead of extending the session.
 - When a learner interrupts a question for clarification, answer briefly and return to the **same unanswered question**. If still unclear, park it without requiring an immediate correct answer.
 - **Hard stop:** do not let review crowd out the day's main path. Priority: (1) previously wrong/partial P0, (2) not recently checked P0, (3) independently untested P0. EAGLE/P2 remains optional.
-- **GitHub timing:** keep notes for an **after-17:30** update by default. An explicit user request may override this for that day.
+- **GitHub timing (updated 2026-12-10, learner's decision):** sync directly when the learner requests it, at any time of day. Do not wait for 17:30.
 
 ## 4. Produce engineering evidence
 
