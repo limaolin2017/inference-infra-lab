@@ -2,6 +2,7 @@
 
 **Last reviewed:** 2026-12-10 (morning P0: TPOT direction corrected; chunked prefill latency trade-off right in guided context; token-budget exercise correct in guided context; KV capacity question open; Week 1 still open)  
 **Goal (changed 2026-12-07):** **land an AI infra / inference engineer job first** — deep understanding of everything is future work. Means: interview-level concepts + **public proof** (run, benchmark, tune, deploy vLLM).  
+**Learning objective (confirmed 2026-12-10):** connect the familiar concepts into one working inference system, rather than memorizing them separately. Follow a request end to end across Scheduler, token/request budgets, KV allocation and reuse, Model Runner, chunked prefill/decode, and TTFT/TPOT. Be able to predict what happens next and explain why a knob changes performance, then verify the prediction with source or real experiments. This supports the job-first goal; it is not a new gate before Week 1.
 **Hardware:** No owned or continuously available GPU. **Google Colab free GPU is an optional, availability-dependent way to run short NVIDIA tests.** Never require it for CPU core work.
 
 ## Main line (set 2026-11-17)
