@@ -1,6 +1,6 @@
 # Current — Read This First
 
-**Last reviewed:** 2026-12-09 (Q4 Partial → shorter mixed steps understood with guidance; learner reports concepts do not connect; request-journey review, Week 1 still open)  
+**Last reviewed:** 2026-12-10 (morning P0: TPOT direction corrected; chunked prefill latency trade-off right in guided context; token-budget exercise open; Week 1 still open)  
 **Goal (changed 2026-12-07):** **land an AI infra / inference engineer job first** — deep understanding of everything is future work. Means: interview-level concepts + **public proof** (run, benchmark, tune, deploy vLLM).  
 **Hardware:** No owned or continuously available GPU. **Google Colab free GPU is an optional, availability-dependent way to run short NVIDIA tests.** Never require it for CPU core work.
 
@@ -13,7 +13,7 @@
 
 The request-path trace below is the background for items 1 and 3.
 
-## Status board — mastered / gap / unclear (updated 2026-12-09)
+## Status board — mastered / gap / unclear (updated 2026-12-10)
 
 Update this board at every session close. Copy kept in project memory.
 
@@ -25,7 +25,7 @@ Update this board at every session close. Copy kept in project memory.
 | Scheduler | Token budget, preemption, Waiting gate (guided); 3 parts; **Scheduler decides, not `kv_cache_manager` (first try 11-24, 11-26)**; **FCFS preempts the last in `running` (first try 11-24)**; preempted → front of `waiting` (11-26 with a front/back prompt); preempted request's blocks are freed → recompute (restated 11-24); **preemption trigger right first try, no hint + fill-in own words (11-27)**; **preempted → front, first try, no hint (11-27)**; why recompute right (11-27); **preempted blocks → free queue, first try, no hint (11-30, 12-04)**; **FCFS victim ≠ requester right first try, no hint (12-04: K needs → L leaves); with a trap "B preempts itself" spotted (12-07)**; **why front of `waiting` with the reason (FCFS, came first) first try (12-07)** | Independent `schedule()` trace + CPU test; `add_request` vs `prepend_request` names; trigger re-check on another day; say that the requester then gets the victim's freed block (not said 12-07) | — |
 | Model Runner | `input_ids` / `positions` (guided) | Find `positions` / `slot_mapping` in source alone | Chunked prefill details |
 | Prefill / decode (item 2) | Long prompt → slow TTFT; raise `max_num_batched_tokens` → faster TTFT, cost TPOT; **reverse case (chat users stutter → lower) direction + cost right first try, no hint (11-24)**; chunked prefill = one step with a prefill chunk + others' decode (11-24); first token at the end of the last chunk (restated); batching shares weights, not K/V → still mostly memory-bound at 50 (own words 11-24); **[`max_num_seqs`](concepts/max-num-seqs.md) taught 11-24: new request waits, never preempts (first try); many users → lower it, cost TTFT (first try)**; **TTFT / prefill compute-bound, TPOT / decode memory-bound — direction first try, no hint (11-27; right again 11-30, then doubted)**; decode **reads** old K/V (fill-in, first try 11-30); A's K/V grows from its own tokens (own words 11-30); **prefill → TTFT, decode → TPOT (fill-in first try 12-07)** | Reasons alone: prefill = weights moved once, used for all prompt tokens (said "prompt 塞到显存" 11-27); decode = weights **every step** + all K/V (said "once" 11-27); reasons in own words first try ("shorter step", not "more compute for decode"); `max_num_seqs` mechanism first try (each step reads every running user's K/V — missed 3×: 12-07 "prefill pressure"; restated right with the bar picture); `max_num_seqs` ↑ → all 3 drawers (12-07: fit "compute?" M, runs "no change" M); pick the right knob in a mixed case (missed 11-24); **write** step in prefill / decode (missed 11-30) | Compute vs load wording (prefill computes, decode reads); two side-by-side causes linked as cause → effect (3×); tokens per step vs requests per step (which knob owns what); **"prefill moves no data" (Miss 11-27) — both move data, bound = which takes longer**; HBM vs SRAM called fast / slow "compute" (they are storage); **chunked prefill pictured as alternating (3rd time 11-30)**; "lowering the knob gives decode more compute" (2nd, real: shorter step); side-by-side causes (trap missed 11-30) |
-| System integration (12-09) | Guided: shorter mixed steps help existing decode users receive tokens sooner | Independently explain the request journey and predict the two latency effects of a knob change | Forgot chunked prefill; mixed up batching and prefix cache reuse; cannot yet connect concepts without cues |
+| System integration (12-10) | Guided: shorter mixed steps help existing decode users receive tokens sooner; correctly predicted A TPOT down and B TTFT up in the simplified chunked-prefill comparison (12-10) | Independently explain the request journey, token-budget allocation, and why latency changes | TPOT direction reversed before correction (12-10); batching vs prefix cache reuse; cannot yet connect concepts without cues |
 | Benchmark / profiling (item 4) | [p50 vs p99](concepts/p50-vs-p99-latency.md) taught 11-30; **understood 12-01** (Q1b "600/30/… → p50 rises" first try, no hint; chunked prefill on → p99 drops, p50 unchanged) | Public, rerunnable benchmark; profiling; throughput vs latency, goodput / SLO, queue depth / KV usage (concepts) | — (p50 / p99 understood 12-01; re-check on a TTFT case) |
 
 **Formal passes:** 0. All answers so far are guided.
@@ -83,9 +83,9 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 ## Next session
 
-**Resume 12-09 here (Chinese, one question at a time):** A/B/C are decoding; D is waiting with an 8000-token prompt; enough KV space; `max_num_seqs=3`, `max_num_batched_tokens=8192`. Can D enter `running` now? Why? Continue the same scenario after the answer. Reuse [one-request-journey](assets/one-request-journey.svg). Connect each concept when it acts; do not jump to unrelated questions. Then resume Week 1 config / prediction / real run. Keep review brief (~20 min); do not reintroduce a mastery gate.
+**Resume 12-10 here (Chinese, one concept then one linked question):** A and B decode one token each per step; C has 12 uncached prompt tokens; token budget = 6; enough KV space and request slots; chunked prefill enabled; A/B prioritized and continue throughout. Ask for the first-step allocations and number of steps for C's prefill, without revealing the answer. Then link to step latency, TTFT and TPOT. Keep review brief; resume Week 1 config / prediction / real run, without a new mastery gate.
 
-**Pending from today:** D's perspective (four 20 ms chunks vs one 60 ms step; illustrative only); retest Q4 on a fresh case later, not immediately after a hint.
+**Earlier pending:** 12-09 admission question (A/B/C decode; D waits, max_num_seqs=3, budget=8192, KV ample); D's four 20 ms chunks vs one 60 ms step (illustrative); batching vs prefix cache reuse and a fresh Q4 retest.
 
 ### Earlier review queue (use only as needed in the same journey)
 
@@ -107,11 +107,11 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 
 **Big picture (agreed 11-30):** [daily-work map](SKILL_MAP.md) — concepts first in the order areas 1–3 → 4 → 6 → 5; code reading after concepts (first trace: BlockPool `popleft_n`, warm-up question in [journal 11-30 § Part 4](journal/2026-11-30.md)). Contributions are a side effect of the main line.
 
-## Latest session close (2026-12-09)
+## Latest session close (2026-12-10)
 
-- **New fact:** shorter mixed steps help the existing decode user receive the next token sooner (guided).
-- **Gap:** Q4 Partial; batching vs prefix cache reuse, chunked prefill recall, and the connection between Scheduler, step latency, TTFT and TPOT. Learner explicitly reports concepts do not connect.
-- **Next action:** resume the single-request admission question above, then Week 1 config prediction and real run; no new mastery gate. Full log: [journal/2026-12-09.md](journal/2026-12-09.md).
+- **New fact / review:** TPOT is time per output token; slower output means higher TPOT. Chunked prefill trade-off predicted correctly in a guided scenario.
+- **Gap:** initial TPOT direction reversed; independent reasoning and system integration still need checking.
+- **Next action:** resume the token-budget allocation exercise above, then Week 1 config prediction and real run. Full log: [journal/2026-12-10.md](journal/2026-12-10.md).
 
 Older session closes live in [journal/](journal/) — one file per day.
 
