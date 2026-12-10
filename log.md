@@ -128,3 +128,6 @@ See [CURRENT.md § Next session](CURRENT.md).
 
 ## [2026-12-09] review | Q4 token budget Partial; system integration gap → continuous request journey
 Shorter mixed steps for existing decode users understood with guidance; Week 1 config shown, prediction and GPU run still open. Keep job-first plan and no mastery gate. See [journal/2026-12-09.md](journal/2026-12-09.md), [CURRENT.md](CURRENT.md), and [LEARNING_PROTOCOL.md](LEARNING_PROTOCOL.md).
+
+## [2026-12-10] review | TPOT direction Miss; chunked prefill trade-off correct in guided context
+Resume the token-budget exercise; Week 1 remains open. Learner prefers concept review before linking. GitHub timing restriction canceled: sync directly on request. See [journal/2026-12-10.md](journal/2026-12-10.md), [CURRENT.md](CURRENT.md), and [LEARNING_PROTOCOL.md](LEARNING_PROTOCOL.md).
