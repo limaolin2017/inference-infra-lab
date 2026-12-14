@@ -190,3 +190,4 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 | 12-14 | What does one round mean? GPU works continuously, why rounds? Repeat simply | Engine step and autoregressive dependency | [journal](journal/2026-12-14.md) |
 | 12-14 | Can a step contain both prefill and decode? Restated all three types; correct | Mixed batches | [journal](journal/2026-12-14.md) |
 | 12-14 | Prefill meaning / repeat the exercise | Prompt processing; final prefill-only answer correct | [journal](journal/2026-12-14.md) |
+| 12-14 | Is the cap shared across ten steps? Why track both values? | Per-step cap vs remaining allowance; restated correctly after clarification | [journal](journal/2026-12-14.md) |
