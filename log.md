@@ -131,3 +131,6 @@ Shorter mixed steps for existing decode users understood with guidance; Week 1 c
 
 ## [2026-12-10] review | TPOT direction Miss; chunked prefill trade-off correct in guided context
 Resume the token-budget exercise; Week 1 remains open. Learner prefers concept review before linking. GitHub timing restriction canceled: sync directly on request. See [journal/2026-12-10.md](journal/2026-12-10.md), [CURRENT.md](CURRENT.md), and [LEARNING_PROTOCOL.md](LEARNING_PROTOCOL.md).
+
+## [2026-12-14] review | Engine step, batch-token cap, remaining budget and mixed prefill/decode
+Guided latency trade-offs and batch sizes correct; step-count miss corrected. No formal pass or GPU run. See [journal/2026-12-14.md](journal/2026-12-14.md), [CURRENT.md](CURRENT.md), and [REVIEW_QUEUE.md](REVIEW_QUEUE.md).
