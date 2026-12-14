@@ -179,3 +179,14 @@ When the learner ends with "对吗?", confidence is low, even if the answer is r
 - **Why it matters at work** (12-04): asked whether the formula is used on the job — explain the work use before quizzing.
 - **`max_num_seqs` / decode step** (12-07): "没看懂这一步" — the per-step K/V read is not yet intuitive.
 - **Free recall** (12-07, asked twice): can answer cued questions but cannot list what was learned → topics stored without a map / starting point. Fix: 3-drawer map + request story at the start of each session.
+
+## 2026-12-14 — Oral review clarification and confidence checks
+
+| Date | Question / check | Topic | Answer in |
+| --- | --- | --- | --- |
+| 12-14 | A/B use two tokens, four remain, right? | Token budget; correct | [journal](journal/2026-12-14.md) |
+| 12-14 | What does unchunked C mean? Repeat (twice) | Chunked prefill and TTFT | [journal](journal/2026-12-14.md) |
+| 12-14 | max batch tokens vs prefill and token budget? Are they the same? Explain both again | Config cap vs remaining budget | [journal](journal/2026-12-14.md) |
+| 12-14 | What does one round mean? GPU works continuously, why rounds? Repeat simply | Engine step and autoregressive dependency | [journal](journal/2026-12-14.md) |
+| 12-14 | Can a step contain both prefill and decode? Restated all three types; correct | Mixed batches | [journal](journal/2026-12-14.md) |
+| 12-14 | Prefill meaning / repeat the exercise | Prompt processing; final prefill-only answer correct | [journal](journal/2026-12-14.md) |
