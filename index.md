@@ -6,13 +6,13 @@ Read this first to find a page. Updated on every change. Rules: [CLAUDE.md](CLAU
 
 | Page | Summary |
 | --- | --- |
-| [CURRENT.md](CURRENT.md) | Goal (job-first, 12-07), 4-week public project, status board, next token-budget question (12-10) |
+| [CURRENT.md](CURRENT.md) | Goal (job-first, 12-07), 4-week public project, status board, engine step, token budget and next review (12-14) |
 | [REVIEW_QUEUE.md](REVIEW_QUEUE.md) | Confusions to retest, newest first |
 | [QUESTIONS.md](QUESTIONS.md) | Every learner question by topic — shows unclear areas |
 | [MISTAKES.md](MISTAKES.md) | What was wrong and how many times; weak points by pattern |
 | [SKILL_VALIDATION.md](SKILL_VALIDATION.md) | Formal L1–L4 and A/H passes (0 so far) |
 | [SKILL_MAP.md](SKILL_MAP.md) | Knowledge inventory and gaps |
-| [journal/](journal/) | Full log of each session, one file per day |
+| [journal/](journal/) | Full log of each session, one file per day; latest: [12-14](journal/2026-12-14.md) |
 
 ## Plan and method
 
