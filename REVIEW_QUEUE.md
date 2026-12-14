@@ -4,6 +4,18 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-12-14 — Engine step and budget consolidation
+
+Full log: [journal/2026-12-14.md](journal/2026-12-14.md). Guided only; no formal pass.
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| Engine step | Repeated questions about what a round means and why GPU work has steps; restated prefill/decode/both correctly | Re-taught; right, guided | Define a step without cues |
+| Batch cap vs remaining budget | Asked distinction several times | Re-taught; guided | Given cap 10, two allocations of 2 and 3, distinguish cap and remaining allowance |
+| Chunked prefill step count | C=4 per step for 12; answered four steps | Miss, corrected to three | Fresh small example |
+| Mixed batch / prefill-only | Correct 6 of 8 mixed and 8 of 12 prefill-only | Right, guided | Budget exhaustion then KV capacity |
+| TTFT / TPOT and knob | Correct conditional directions and lower cap for stutter | Right, guided | Fresh symptom and reason, then measure |
+
 ## 2026-12-10 — Morning P0 checkpoint
 
 Full log: [journal/2026-12-10.md](journal/2026-12-10.md). No formal pass.
