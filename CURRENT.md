@@ -111,7 +111,7 @@ Side concept (GPU): [memory-bound decode and batching](concepts/memory-bound-and
 ## Latest session close (2026-12-14)
 
 - **New fact / review:** An engine step can mix prefill and decode; the cap and remaining scheduling budget are distinct. Correctly predicted mixed and prefill-only batch sizes and conditional latency trade-offs with guidance.
-- **Gap:** Initially missed 3-step count; needed repeated clarification of step and cap/remaining allowance. Retest independently; no new formal pass or benchmark.
+- **Gap:** Initially missed 3-step count; needed repeated clarification of step and cap/remaining allowance. Late clarification: initially confused the cap with a ten-step total, then restated per-step cap versus remaining allowance and recognized why the remaining allowance is tracked. Retest independently; no new formal pass or benchmark.
 - **Next action:** budget exhaustion, then KV capacity, then Week 1 experiment. [Full log](journal/2026-12-14.md).
 
 Older session closes live in [journal/](journal/) — one file per day.
