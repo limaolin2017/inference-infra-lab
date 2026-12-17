@@ -10,6 +10,10 @@ Before introducing a new term, deep Issue or experiment, locate it on the **Requ
 
 See [ROADMAP.md](ROADMAP.md#trunk-first-rule-2026-11-04) for the stable priority gate. Do not create another syllabus or log for this rule.
 
+## Learning baseline: nano-vLLM first (2026-12-17, learner's preference)
+
+Use [nano-vLLM](https://github.com/GeeeekExplorer/nano-vllm) as the minimum core architecture to understand. Learn the simplified request path and its source first (Scheduler, Sequence, BlockManager, ModelRunner and engine step), then compare it with production vLLM V1. Prefer small source examples, predictions and experiments over memorizing advanced features. Explicitly mark implementation differences: nano-vLLM and vLLM V1 do not necessarily schedule the same way (for example, separate prefill/decode batches versus mixed batches). Check the relevant source version before making claims. This is a learning baseline, not a new mastery gate before real experiments or job applications; the short-term goal remains landing an AI infra / inference engineer job.
+
 ## 1. Start with the skill gap
 
 - Which main-path skill are we missing?
