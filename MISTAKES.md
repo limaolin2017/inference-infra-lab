@@ -16,12 +16,14 @@
 | **B. Direction / cause → effect** ("raise or lower?", "need vs fix") | **30** | 5 / 5 | `max_num_batched_tokens` 6× (last right 11-24, no hint), WAITING gate 4×, side-by-side causes 4× (11-30 trap), preemption trigger 2× (right first try 11-27), `block_bytes` = result of 2 factors 3× (11-30 trap), why lowering the knob helps 2× (11-30) | Knows the parts, flips which way a knob moves the result |
 | **A. Roles: who owns / does what** | **26** | 4 / 5 | chunked prefill "alternating" 3× (11-30), who builds / uses `slot_mapping` 2× (11-24), which knob owns tokens vs requests 1× (11-24), evict meaning 3×, preempt unit 2×, preempt: blocks freed / what is reset 4× (11-27), who is preempted under FCFS (the last, maybe itself) 2× (11-26, 11-30 trap) | Mixes up which component or field does the job |
 | **C. Formula details** | 12 | 2 / 2 | offset = remainder 2×, bits vs bytes 2×, last-block waste vs `block_size` 1× (11-27) | Small steps inside a rule (now: assistant does arithmetic); 12-14: chunk count |
-| **F. GPU / memory concepts** | 23 | 3 / 8 | prefill / decode also **write** K/V 1× (11-30), batching shares weights, not KV 3×, compute vs load 3×, weight quant vs KV cache quant — weights shrink the egg? 4× (12-01 trap M, 12-04 P), decode moves weights every step 3× (11-30), "prefill moves no data" 1× (11-27 M) | First-time misconceptions, mostly fixed |
+| **F. GPU / memory concepts** | 24 | 3 / 9 | prefill / decode also **write** K/V 1× (11-30), batching shares weights, not KV 3×, compute vs load 3×, weight quant vs KV cache quant — weights shrink the egg? 4× (12-01 trap M, 12-04 P), decode moves weights every step 3× (11-30), "prefill moves no data" 1× (11-27 M) | Capacity vs data traffic (12-17 Q7 P); first-time misconceptions, mostly fixed |
 | **D. Names and front / end** | 9 | 0 / 2 | `add` / `prepend` / `append_n` / `prepend_n` 3×, free queue front / end 2× | Right idea, wrong method name or side |
 | **E. Next-day recall** | 4 | 1 / 1 | 3 Scheduler parts; KV formula not recalled 3× (11-23, 11-30, 12-01 P) — right first try 12-04 | Learned, then forgot after a day |
 | *G. Reason missing (tag)* | *8* | *0 / 4* | why preempted → front (12-04; reason right 12-07); chunking helps A "same time → faster" (11-30; real: shorter steps); many users → TPOT mechanism 2× (11-23, 11-24); chunked → TTFT 11-23; knob TPOT cost 11-23 eve; "more compute for decode" 11-24; prefill compute-bound reason "prompt 塞到显存" 11-27 | Right conclusion, but the reason is missing or explains something else. Ask: *what changed, and why does that change the result?* |
 
 **Top weak points:** **B** (27) and **A** (25), recounted 12-04 (12-01 + 12-04 added to F, E, D). **12-07 parts 1–3: no new Miss / Partial** (3/3 right, traps 2/2; fill-ins right). **Part 4 (`max_num_seqs` ripple): B +1 (M), A +1 (P), F +2 (M, P)** → B 28, A 26, F 23. **12-09 Q4: B +1 (P) → B 29, A 26, F 23.** **12-10: B +1 (M), TPOT direction reversed → B 30, A 26, F 23.** **12-14: C +1 (M) → C 12 (step-count arithmetic);** clarification questions are not graded misses. KV-sharing misconception is cross-referenced to F, not counted twice. The learner also reports a system-integration gap (not a separate graded miss). New non-counted gap: **free recall** (cued answers right, cannot list topics alone) → see [REVIEW_QUEUE](REVIEW_QUEUE.md). Watch tag **G**. Review questions should test *direction* ("which way, and why?") and *roles* ("who decides / who does it?") first.
+
+**12-17:** Q1–Q6 Correct; Q7 F +1 (P) → F 24; capacity vs memory traffic / TPOT, corrected after feedback. B 30 and A 26 unchanged. No new formal pass.
 
 ## Trap log (from 2026-11-30, learner's idea)
 
@@ -81,6 +83,7 @@ About 1 in 3 questions has a wrong fact in the setup, unannounced. Pass = learne
 | GPU | Both phases move data; "bound" = which takes longer (move vs math) — said prefill moves no data | F | 1 | 11-27 (M) | 11-27 (guided) |
 | GPU | Batching shares weights, not KV (why big batch → slower TPOT) — tag G on 11-24 | F | 3 | 11-10, 11-23, 11-24 pt 2 (P) | 11-24 pt 2 (own words, after explanation) |
 | GPU | Decode reads weights too — **every step** (11-27, 11-30: said weights moved once) | F | 3 | 11-10, 11-27 (P), 11-30 (P) | — |
+| GPU | Free KV capacity vs KV read volume / bandwidth: more free space alone does not speed up decode | F | 1 | 12-17 (P) | 12-17 (own words after feedback) |
 | GPU | Throughput vs per-user TPOT | B | 1 | 11-10 | — |
 | Scheduler | Chunked prefill step count: 12 prompt tokens, 4 per step | C | 1 | 12-14 (M: four steps) | 12-14 (guided: budget 8, 6 per step, two steps) |
 | GPU | TPOT direction when a long prefill delays decode | B | 1 | 12-10 (M: said TPOT decreases) | 12-10 (guided follow-up: chunking can lower A TPOT) |
