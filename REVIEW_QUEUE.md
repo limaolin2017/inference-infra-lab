@@ -4,6 +4,15 @@ This file tracks **concepts that caused confusion**, not every question asked. L
 
 **Review rule:** Prioritize the **Scheduler → KV Manager → Model Runner** main path. Ask a short unseen question when it helps learning, before showing notes or hints. Record Pass / Partial / Miss after the attempt. **The older EAGLE quiz is optional (P2), not a blocker.**
 
+## 2026-12-17 — Three scheduler limits and production trade-offs
+
+Full log: [journal/2026-12-17.md](journal/2026-12-17.md). Six correct, one partial corrected; no formal pass.
+
+| Topic | Observed answer / uncertainty | State | Next check |
+| --- | --- | --- | --- |
+| Decode TPOT: capacity vs memory traffic | Q7 direction right; reason included more free KV space → faster decode. After explanation, restated fewer sequences → less KV data to move → potentially lower TPOT | Partial → correct after feedback | Fresh real-work scenario: no preemption, similar context lengths, smaller actual decode batch; why might TPOT change? |
+| Sequence cap vs token cap vs KV capacity | Q1–Q3 correct first answers; Q4–Q6 linked concurrency, preemption, useful throughput and waiting TTFT | Improved in sampled cases; prior gaps not all formally closed | Use a real Week 1 run or later blind changed case; do not block experiment |
+
 ## 2026-12-14 — Engine step and budget consolidation
 
 Full log: [journal/2026-12-14.md](journal/2026-12-14.md). Guided only; no formal pass.
